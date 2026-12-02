@@ -110,3 +110,13 @@
  *,*:before,*:after{animation:none!important;transition:none!important}
  .drawn:hover img,.library-grid button:hover{translate:none;transform:none}
 }
+
+/* Compact settings row followed by one full-width primary action. */
+.landing .console{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:18px 24px;max-width:460px;border-top:0;padding-top:0}
+.landing .console .options{grid-column:1;grid-row:1;min-width:0;min-height:44px;border:0;background:#d8e5ec;border-radius:24px;padding:4px}
+.landing .console .options:before{inset:4px auto 4px 4px;width:calc(50% - 4px);border:0;border-radius:20px;background:#f6fafb}
+.landing .console .options button{min-height:36px;padding:8px 18px;border:0;border-radius:20px;font-size:13px}
+.landing .console .options b{font-size:13px}
+.landing .console .reverse{grid-column:2;grid-row:1;margin:0;gap:7px;min-height:44px;white-space:nowrap;font-size:12px}
+.landing .console>.primary{grid-column:1/-1;grid-row:2;width:100%;min-height:54px;margin:0;border-radius:6px;justify-content:center;gap:16px;letter-spacing:.12em}
+@media(max-width:600px){.landing .console{gap:16px 18px}.landing .writer-table{height:270px;margin-bottom:22px}.landing .console .options button{padding:8px 12px}.landing .console .reverse{font-size:11px}}

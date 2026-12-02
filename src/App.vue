@@ -51,7 +51,7 @@ async function save(){
  <section v-if="!cards.length" class="landing">
   <div class="introduction"><p class="date">{{today}}</p><h1>有些句子，<br>恰好在今天读懂。</h1></div>
   <div class="card-table writer-table" aria-hidden="true"><div class="table-ellipse"></div><img class="hero-card hero-left" :src="art(18)" alt=""><img class="hero-card hero-right" :src="art(19)" alt=""><img class="hero-card hero-center" :src="art(17)" alt=""></div>
-  <section class="console" aria-label="设置抽牌"><div class="options" :class="{'three-selected':count===3}" role="group" aria-label="牌阵"><button :aria-pressed="count===1" @click="count=1"><b>一张牌</b></button><button :aria-pressed="count===3" @click="count=3"><b>三张牌</b></button></div><label class="reverse"><input type="checkbox" v-model="reverse"><span class="check-label">包含逆位</span></label><button class="primary" :disabled="pending.length>0" @click="draw">抽牌 <span aria-hidden="true">✧</span></button></section>
+  <section class="console" aria-label="设置抽牌"><div class="options" :class="{'three-selected':count===3}" role="group" aria-label="牌阵"><button :aria-pressed="count===1" @click="count=1"><b>单张</b></button><button :aria-pressed="count===3" @click="count=3"><b>三张</b></button></div><label class="reverse"><input type="checkbox" v-model="reverse"><span class="check-label">包含逆位</span></label><button class="primary" :disabled="pending.length>0" @click="draw">抽牌 <span aria-hidden="true">✧</span></button></section>
  </section>
  <section v-else class="results" aria-live="polite">
   <div class="result-head"><h1 tabindex="-1">今日之牌</h1></div>
@@ -70,6 +70,7 @@ async function save(){
  </div>
 </Transition></main>
 </template>
+
 
 
 

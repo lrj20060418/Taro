@@ -78,14 +78,14 @@ onMounted(async()=>{
  const dt=Math.min(delta/1000,.08);last=now;elapsed+=dt;
  const drawing=props.selection.length>0;
  if(drawing && (failed.value || selected.length===props.selection.length))phase+=dt;
- if(drawing){stage.value=phase<1.6?'书页环绕，寻找与你相遇的句子':phase<3.3?'有些文字，正向你而来':'把这一句，留给此刻的自己';if(phase>((reduced || failed.value) ? .9 : 4.35)){finish();return;}}
+ if(drawing){stage.value=phase<1.6?'书页环绕，寻找与你相遇的句子':phase<3.3?'有些文字，正向你而来':'把这一句，留给此刻的自己';if(phase>((reduced || failed.value) ? .9 : 4.8)){finish();return;}}
  if(failed.value)return;
  if(!reduced){
- if(!drag){angle+=dt*(drawing?1.05*(1-smooth(phase/1.1)):.075)+velocity;velocity*=.87;}
+ if(!drag){angle+=dt*(drawing?1.05*(1-smooth(phase/1.55)):.075)+velocity;velocity*=.87;}
  ring.rotation.y=angle;ring.rotation.z=drawing?-.08*(1-smooth(phase/2.4)):-.08;
  orbit.rotation.z=elapsed*.028;points.rotation.z=-elapsed*.015;
  }
- const settle=drawing?smooth((phase-1.75)/1.3):0;
+ const settle=drawing?smooth((phase-2.2)/1.3):0;
  ring.scale.setScalar(1-settle*.12);
  ring.position.set(0,-settle*.35,-settle*1.6);
  if(ringCards.length)ringCards[0].material.opacity=1-settle;
@@ -95,7 +95,7 @@ onMounted(async()=>{
  ring.visible=settle<1;
  orbit.children.forEach(line=>{line.material.opacity=.55*(1-settle*.7)});
  selected.forEach((mesh,j)=>{
- const delay=j*.16,launch=1.05+delay,travel=smooth((phase-launch)/1.15),flip=smooth((phase-2.4-delay)/.65);
+ const delay=j*.16,launch=1.5+delay,travel=smooth((phase-launch)/1.15),flip=smooth((phase-2.85-delay)/.65);
  mesh.visible=phase>=launch;
  if(!mesh.visible)return;
  if(!mesh.userData.origin){
@@ -150,6 +150,7 @@ onUnmounted(()=>{
   
  </div>
 </template>
+
 
 
 
