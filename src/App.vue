@@ -2,6 +2,8 @@
 import {ref,computed,defineAsyncComponent,onMounted,onUnmounted,watch,nextTick} from 'vue';
 import {writerDeck,getCard,cardSvg,svgUrl,suits} from './writers.mjs';
 import {drawCards} from './draw.mjs';
+import {useTilt} from './useTilt';
+const {enabled:tiltEnabled,requesting:tiltRequesting,status:tiltStatus,tilt,toggle:toggleTilt}=useTilt();
 const Scene=defineAsyncComponent({loader:()=>import('./components/WriterScene.vue'),onError(error,retry,fail){fail();}});
 const count=ref(1),reverse=ref(true),cards=ref([]),pending=ref([]),detail=ref(null),poster=ref(''),busy=ref(false),message=ref(''),explore=ref(false),library=ref(false),dialogEl=ref(null),filter=ref('全部'),search=ref('');
 const positions=computed(()=>cards.value.length===1?['此刻的提示']:['过去','现在','未来']);
@@ -50,8 +52,8 @@ async function save(){
  <header class="top"><a class="brand" href="#" @click.prevent="reset"><span class="brand-mark" aria-hidden="true">✳</span><span>作家塔罗</span></a><nav class="header-actions" aria-label="页面导航"><button v-if="cards.length" class="text-button" @click="reset">返回首页</button><button class="text-button" @click="library=true">牌册</button></nav></header>
  <section v-if="!cards.length" class="landing">
   <div class="introduction"><p class="date">{{today}}</p><h1>有些句子，<br>恰好在今天读懂。</h1></div>
-  <div class="card-table writer-table" aria-hidden="true"><div class="table-ellipse"></div><img class="hero-card hero-left" :src="art(18)" alt=""><img class="hero-card hero-right" :src="art(19)" alt=""><img class="hero-card hero-center" :src="art(17)" alt=""></div>
-  <section class="console" aria-label="设置抽牌"><div class="options" :class="{'three-selected':count===3}" role="group" aria-label="牌阵"><button :aria-pressed="count===1" @click="count=1"><b>单张</b></button><button :aria-pressed="count===3" @click="count=3"><b>三张</b></button></div><label class="reverse"><input type="checkbox" v-model="reverse"><span class="check-label">包含逆位</span></label><button class="primary" :disabled="pending.length>0" @click="draw">抽牌 <span aria-hidden="true">✧</span></button></section>
+  <div class="card-table writer-table" :style="{'--tilt-x':tilt.x,'--tilt-y':tilt.y}" aria-hidden="true"><div class="table-ellipse"></div><img class="hero-card hero-left" :src="art(18)" alt=""><img class="hero-card hero-right" :src="art(19)" alt=""><img class="hero-card hero-center" :src="art(17)" alt=""></div>
+  <section class="console" aria-label="设置抽牌"><div class="options" :class="{'three-selected':count===3}" role="group" aria-label="牌阵"><button :aria-pressed="count===1" @click="count=1"><b>单张</b></button><button :aria-pressed="count===3" @click="count=3"><b>三张</b></button></div><label class="reverse"><input type="checkbox" v-model="reverse"><span class="check-label">包含逆位</span></label><button class="primary" :disabled="pending.length>0" @click="draw"><span class="draw-title">翻开<span>这一页</span></span><span class="draw-seal" aria-hidden="true">✳</span><span class="draw-corner" aria-hidden="true">↗</span></button><button class="tilt-toggle" :aria-pressed="tiltEnabled" :disabled="tiltRequesting" @click="toggleTilt"><span aria-hidden="true">◈</span> {{tiltEnabled?'倾斜感应已开':'开启倾斜互动'}}</button><p v-if="tiltStatus" class="tilt-status" role="status">{{tiltStatus}}</p></section>
  </section>
  <section v-else class="results" aria-live="polite">
   <div class="result-head"><h1 tabindex="-1">今日之牌</h1></div>
@@ -62,7 +64,7 @@ async function save(){
  <Transition name="dialog-motion"><div v-if="modalOpen" class="modal-backdrop" @click.self="closeModal">
   <section ref="dialogEl" tabindex="-1" class="modal" :class="{'scene-modal':explore}" role="dialog" aria-modal="true" :aria-label="explore?'文字星图':poster?'分享图片':detail!==null?'作家牌解读':'作家牌册'">
    <button class="close" :aria-label="pending.length?'跳过动画':'关闭'" @click="closeModal">{{pending.length?'跳过':'×'}}</button>
-   <div :key="explore?'scene':poster?'poster':detail!==null?'detail-'+detail:'library'" class="modal-content" :class="{'content-reveal':!explore}"><template v-if="explore"><Scene :selection="pending" @complete="complete"/></template>
+   <div :key="explore?'scene':poster?'poster':detail!==null?'detail-'+detail:'library'" class="modal-content" :class="{'content-reveal':!explore}"><template v-if="explore"><Scene :selection="pending" :tilt="tilt" @complete="complete"/></template>
    <template v-else-if="poster"><img class="poster-image" :src="poster" alt="作家塔罗分享图"><a class="primary download" :href="poster" download="作家塔罗-文字的回信.png">下载图片</a></template>
    <template v-else-if="detail!==null"><button v-if="library" class="text-button" @click="detail=null">← 返回牌册</button><div class="story-head"><img :src="art(detail)" :alt="getCard(detail).title" width="140" height="224"><div><p class="date">{{getCard(detail).suit}} / {{getCard(detail).num}}</p><h2>{{getCard(detail).author}}</h2><p>{{getCard(detail).title}} / {{getCard(detail).keywords}}</p></div></div><div class="writer-reading"><blockquote>“{{getCard(detail).quote}}”</blockquote><p v-if="getCard(detail).note" class="quote-note">引句标注：{{getCard(detail).note}}</p></div></template>
    <template v-else><h2>作家牌册</h2><input v-model="search" class="library-search" aria-label="搜索作家或牌面" placeholder="搜索作家、牌名或句子"><div class="suit-tabs" role="group" aria-label="牌组筛选"><button v-for="s in ['全部',...suits]" :key="s" :aria-pressed="filter===s" @click="filter=s">{{s}}</button></div><div class="library-grid" :key="filter"><button v-for="c in filtered" :key="c.index" @click="detail=c.index"><span>{{c.title}}</span><b>{{c.author}}</b></button></div><p v-if="!filtered.length" class="empty-search">没有找到，试试其他作家或关键词。</p></template>
@@ -70,6 +72,7 @@ async function save(){
  </div>
 </Transition></main>
 </template>
+
 
 
 

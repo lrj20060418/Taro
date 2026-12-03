@@ -120,3 +120,25 @@
 .landing .console .reverse{grid-column:2;grid-row:1;margin:0;gap:7px;min-height:44px;white-space:nowrap;font-size:12px}
 .landing .console>.primary{grid-column:1/-1;grid-row:2;width:100%;min-height:54px;margin:0;border-radius:6px;justify-content:center;gap:16px;letter-spacing:.12em}
 @media(max-width:600px){.landing .console{gap:16px 18px}.landing .writer-table{height:270px;margin-bottom:22px}.landing .console .options button{padding:8px 12px}.landing .console .reverse{font-size:11px}}
+
+/* A folded book-cover action, with a stamp that turns as the cover opens. */
+.landing .console{max-width:480px;gap:18px 24px}
+.landing .console .options{background:transparent;border:1px solid #acc3cf;border-radius:3px;min-height:42px}
+.landing .console .options:before{border-radius:1px;background:#f7fafb}
+.landing .console .options button{border-radius:0}
+.landing .console>.primary{position:relative;isolation:isolate;overflow:hidden;min-height:126px;padding:24px 30px;background:#285b73;border-radius:4px 34px 4px 4px;text-align:left;justify-content:space-between;box-shadow:5px 5px 0 #acc7d5;transition:transform 220ms var(--motion-ease),box-shadow 220ms var(--motion-ease)}
+.landing .console>.primary:before{content:"";position:absolute;left:12px;top:12px;bottom:12px;width:1px;background:#a7c7d775}
+.landing .console>.primary:after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,#ffffff18 50%,transparent 70%);transform:translateX(-120%);transition:transform 650ms var(--motion-ease);pointer-events:none}
+.landing .console>.primary:active{transform:translate(3px,3px);box-shadow:2px 2px 0 #acc7d5}
+.landing .console .draw-title{font:26px/1.3 "Songti SC","SimSun",serif;letter-spacing:.16em;display:block}
+.landing .console .draw-title>span{font:inherit;display:block;font-size:20px;margin-top:5px}
+.landing .console .draw-seal{font:64px/1 Georgia,serif;color:#bbd8e5;transition:transform 450ms var(--motion-ease)}
+.landing .console .draw-corner{position:absolute;right:16px;bottom:12px;font-size:17px}
+.tilt-toggle{grid-column:1/-1;justify-self:center;font-size:11px;letter-spacing:.08em;min-height:44px;padding:6px 12px;color:var(--muted)}
+.tilt-toggle[aria-pressed=true]{color:var(--accent)}
+.tilt-toggle>span{display:inline-block;font-size:18px;vertical-align:middle;margin-right:5px}
+.tilt-status{grid-column:1/-1;text-align:center;color:var(--muted);font-size:11px;margin-top:-16px}
+.writer-table{rotate:calc(var(--tilt-x,0)*3deg);translate:calc(var(--tilt-x,0)*9px) calc(var(--tilt-y,0)*7px);transition:rotate 120ms ease-out,translate 120ms ease-out}
+@media(hover:hover) and (pointer:fine){.landing .console>.primary:hover:after{transform:translateX(120%)}.landing .console>.primary:hover .draw-seal{transform:rotate(45deg)}}
+@media(max-width:600px){.landing .writer-table{height:244px;margin:8px 0 16px}.landing .console{gap:14px 18px}.landing .console>.primary{min-height:112px;padding:20px 28px}.landing .console .draw-title{font-size:24px}.landing .console .draw-title>span{font-size:19px}.landing .console .draw-seal{font-size:58px}.tilt-toggle{margin-top:2px}.site-foot{padding-top:8px}}
+@media(prefers-reduced-motion:reduce){.writer-table{rotate:none;translate:none}.landing .console>.primary:after{display:none}*,*:before,*:after{animation:none!important;transition:none!important}}
