@@ -1,160 +1,53 @@
 <script setup>
-import {ref,onMounted,onUnmounted,watch} from 'vue';
+import {onMounted,onUnmounted,ref} from 'vue';
 import * as THREE from 'three';
-import {cardSvg,svgUrl} from '../writers.mjs';
-
-const props=defineProps({selection:{type:Array,default:()=>[]},tilt:{type:Object,default:()=>({x:0,y:0})}});
-const emit=defineEmits(['complete','ready','draw']);
-const host=ref(null), stage=ref('正在展开书页'), failed=ref(false), ready=ref(false);
-let revealScene; let renderer,scene,camera,frame,observer,ring,orbit,points,selected=[],ringCards=[],alive=true,last=0,elapsed=0,phase=0,angle=0,drag=false,pointerX=0,velocity=0,finished=false;
-const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const mobile=matchMedia('(pointer: coarse)').matches || innerWidth<700;
-const resources=new Set();
-const own=x=>(resources.add(x),x);
-const smooth=x=>{x=THREE.MathUtils.clamp(x,0,1);return x*x*(3-2*x)};
-async function texture(index,back=false){
- const image=new Image();image.src=svgUrl(cardSvg(index,back));
- await image.decode();
- if(!alive)return null;
- const tex=own(new THREE.Texture(image));tex.colorSpace=THREE.SRGBColorSpace;tex.needsUpdate=true;return tex;
-}
-function finish(){if(finished || !props.selection.length)return;finished=true;emit('complete');}
-async function startDraw(){
- if(!ready.value || !props.selection.length || selected.length)return;
- phase=0;finished=false;stage.value='书页环绕，寻找与你相遇的句子';
- if(failed.value)return;
- let textures;try{textures=await Promise.all(props.selection.map(c=>texture(c.index)));}catch(e){failed.value=true;phase=0;return;}
- if(!alive)return;
- props.selection.forEach((c,j)=>{
- const group=new THREE.Group();
- const front=own(new THREE.MeshBasicMaterial({map:textures[j],side:THREE.FrontSide}));
- const back=own(new THREE.MeshBasicMaterial({map:ringCards[0].material.map,side:THREE.FrontSide}));
- const geometry=own(new THREE.PlaneGeometry(1.5,2.4));
- const face=new THREE.Mesh(geometry,front),rear=new THREE.Mesh(geometry,back);rear.rotation.y=Math.PI;rear.position.z=-.012;
- group.add(face,rear);group.visible=false;revealScene.add(group);selected.push(group);
- });
- phase=0;
-}
-watch(()=>props.selection,startDraw);
-function size(){
- if(!renderer || !host.value)return;
- const w=host.value.clientWidth,h=host.value.clientHeight;
- const ratio=Math.min(devicePixelRatio||1,mobile?1.25:1.6,Math.sqrt((mobile?850000:1800000)/(w*h)));
- renderer.setPixelRatio(ratio);renderer.setSize(w,h,false);camera.aspect=w/h;camera.position.z=w/h<.8?15:8;camera.updateProjectionMatrix();
-}
-function pointerDown(e){if(props.selection.length)return;drag=true;pointerX=e.clientX;host.value?.setPointerCapture(e.pointerId);}
-function pointerMove(e){if(!drag)return;velocity=(e.clientX-pointerX)*.005;angle+=velocity;pointerX=e.clientX;}
-function pointerUp(){drag=false;}
-onMounted(async()=>{
+import {getCard,cardSvg,svgUrl} from '../writers.mjs';
+const props=defineProps({selection:{type:Array,default:()=>[]},tilt:{type:Object,default:()=>({x:0,y:0})}}),emit=defineEmits(['complete']),host=ref(null),caption=ref('风起，书页向你而来');
+const printing=ref(false);
+let renderer,geometry,texture,frame,observer,revealed=false,disposed=false;
+const materials=[],clamp=v=>Math.max(0,Math.min(1,v)),smooth=v=>{v=clamp(v);return v*v*(3-2*v)};
+function finish(){emit('complete')}
+function release(){cancelAnimationFrame(frame);observer?.disconnect();geometry?.dispose();texture?.dispose();materials.forEach(m=>m.dispose());renderer?.dispose();renderer?.domElement.remove()}
+onUnmounted(()=>{disposed=true;release()});
+onMounted(()=>{
+ if(matchMedia('(prefers-reduced-motion: reduce)').matches){finish();return}
  try{
- renderer=new THREE.WebGLRenderer({alpha:false,antialias:!mobile,powerPreference:'low-power'});
- renderer.setClearColor('#e7eff3');host.value.appendChild(renderer.domElement);
- renderer.domElement.addEventListener('webglcontextlost',contextLost);
- scene=new THREE.Scene();revealScene=new THREE.Scene();scene.fog=new THREE.Fog('#e7eff3',13,28);
- camera=new THREE.PerspectiveCamera(40,1,.1,50);camera.position.set(0,1,8);camera.lookAt(0,0,0);
- ring=new THREE.Group();scene.add(ring);
- const map=await texture(0,true);if(!alive)return;
- const material=own(new THREE.MeshBasicMaterial({map,side:THREE.DoubleSide,transparent:true}));
- const geo=own(new THREE.PlaneGeometry(.9,1.44));
- for(let j=0;j<22;j++){const mesh=new THREE.Mesh(geo,material);mesh.userData.theta=j/22*Math.PI*2;ring.add(mesh);ringCards.push(mesh);}
- orbit=new THREE.Group();scene.add(orbit);
- for(let k=0;k<3;k++){
- const pts=Array.from({length:129},(_,j)=>{const a=j/128*Math.PI*2;return new THREE.Vector3(Math.cos(a)*(3.7+k*.45),Math.sin(a)*(3.7+k*.45),0)});
- const line=new THREE.Line(own(new THREE.BufferGeometry().setFromPoints(pts)),own(new THREE.LineBasicMaterial({color:k===1?'#87acbe':'#b2cbd7',transparent:true,opacity:.55})));
- line.rotation.x=.8+k*.24;line.rotation.z=k*.5;orbit.add(line);
- }
- const positions=new Float32Array(60*3);
- for(let j=0;j<60;j++){const a=j*2.399;positions[j*3]=Math.cos(a)*(3+j%7*.4);positions[j*3+1]=Math.sin(a)*3;positions[j*3+2]=-2-j%5;}
- const pointGeo=own(new THREE.BufferGeometry());pointGeo.setAttribute('position',new THREE.BufferAttribute(positions,3));
- points=new THREE.Points(pointGeo,own(new THREE.PointsMaterial({color:'#5d93ab',size:.028,transparent:true,opacity:.6})));scene.add(points);
- size();observer=new ResizeObserver(size);observer.observe(host.value);
- }catch(e){failed.value=true;renderer?.domElement.remove();}
- ready.value=true;stage.value=failed.value?'轻量书页已就绪':'滑动书页，让思绪慢慢展开';emit('ready');await startDraw();
- last=performance.now();
+ renderer=new THREE.WebGLRenderer({alpha:true,antialias:false,powerPreference:'low-power'});renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.5));host.value.appendChild(renderer.domElement);
+ const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(46,1,.1,80);camera.position.z=12;
+ geometry=new THREE.PlaneGeometry(1.28,1.95,12,18);
+ const paper=document.createElement('canvas');paper.width=256;paper.height=384;const ctx=paper.getContext('2d');
+ ctx.fillStyle='#e9eff0';ctx.fillRect(0,0,256,384);
+ for(let i=0;i<10000;i++){ctx.fillStyle=`rgba(35,65,85,${Math.abs(Math.sin(i*127.1))*.07})`;ctx.fillRect(i*73%256,i*137%384,1,1)}
+ ctx.strokeStyle='#7895a4';ctx.strokeRect(15,15,226,354);ctx.textAlign='center';ctx.fillStyle='#38596e';ctx.font='24px serif';ctx.fillText('作 家 塔 罗',128,172);ctx.font='14px serif';ctx.fillText('一 页 · 一 遇',128,210);
+ for(let j=0;j<5;j++){ctx.fillStyle='#a5b8c1';ctx.fillRect(62,258+j*12,132-j%3*18,1)}texture=new THREE.CanvasTexture(paper);
+ const image=new Image();image.onload=()=>{if(disposed)return;ctx.clearRect(0,0,256,384);ctx.drawImage(image,0,0,256,384);texture.needsUpdate=true};image.src=svgUrl(cardSvg(0,true));
+ const total=innerWidth<600?22:32;
+ const pages=Array.from({length:total},(_,i)=>{
+ const m=new THREE.ShaderMaterial({uniforms:{map:{value:texture},time:{value:0},bend:{value:0},alpha:{value:0},seed:{value:i*1.7}},
+ vertexShader:`varying vec2 vUv;varying float shade;uniform float time,bend,seed;void main(){vUv=uv;vec3 p=position;float w=sin(p.y*2.5+time*7.+seed);p.z+=bend*(p.x*p.x*.65+w*.16);p.x+=bend*sin(p.y*2.+time*4.+seed)*.06;shade=.92+w*bend*.08;gl_Position=projectionMatrix*modelViewMatrix*vec4(p,1.);}`,
+ fragmentShader:`uniform sampler2D map;uniform float alpha;varying vec2 vUv;varying float shade;void main(){vec4 c=texture2D(map,vUv);gl_FragColor=vec4(c.rgb*shade,c.a*alpha);}`,side:THREE.DoubleSide,transparent:true,depthWrite:false});
+ materials.push(m);const page=new THREE.Mesh(geometry,m);scene.add(page);return page});
+ const resize=()=>{if(!host.value)return;const {width,height}=host.value.getBoundingClientRect();renderer.setSize(width,height);camera.aspect=width/Math.max(height,1);camera.updateProjectionMatrix()};observer=new ResizeObserver(resize);observer.observe(host.value);resize();
+ const start=performance.now(),target=new THREE.Vector3();
  function tick(now){
- if(!alive)return;frame=requestAnimationFrame(tick);
- if(document.hidden){last=now;return;}
- const delta=now-last;if(delta<(mobile?1000/30:1000/45))return;
- const dt=Math.min(delta/1000,.08);last=now;elapsed+=dt;
- const drawing=props.selection.length>0;
- if(drawing && (failed.value || selected.length===props.selection.length))phase+=dt;
- if(drawing){stage.value=phase<1.6?'书页环绕，寻找与你相遇的句子':phase<3.3?'有些文字，正向你而来':'把这一句，留给此刻的自己';if(phase>((reduced || failed.value) ? .9 : 6.1)){finish();return;}}
- if(failed.value)return;
- if(!reduced){
- if(!drag){angle+=dt*(drawing?2.8*(1-smooth(phase/2.85)):.075)+velocity;velocity*=.87;}
- ring.rotation.x=props.tilt.y*.09;ring.rotation.y=angle+props.tilt.x*.14;ring.rotation.z=drawing?-.08*(1-smooth(phase/2.4)):-.08;
- orbit.rotation.x=props.tilt.y*.08;orbit.rotation.y=props.tilt.x*.1;orbit.rotation.z=elapsed*.028;points.rotation.z=-elapsed*.015;
- }
- const settle=drawing?smooth((phase-3.5)/1.3):0;
- ring.scale.setScalar(1-settle*.12);
- ring.position.set(0,-settle*.35,-settle*1.6);
- if(ringCards.length)ringCards[0].material.opacity=1-settle;
- ringCards.forEach(mesh=>{const a=mesh.userData.theta;mesh.position.set(Math.sin(a)*3.2,Math.sin(a)*.55,Math.cos(a)*3.2-1.5);mesh.rotation.y=a;});
- ring.updateMatrixWorld(true);camera.updateMatrixWorld(true);
- if(drawing){
- ring.visible=settle<1;
- orbit.children.forEach(line=>{line.material.opacity=.55*(1-settle*.7)});
- selected.forEach((mesh,j)=>{
- const delay=j*.16,launch=2.8+delay,travel=smooth((phase-launch)/1.15),flip=smooth((phase-4.15-delay)/.65);
- mesh.visible=phase>=launch;
- if(!mesh.visible)return;
- if(!mesh.userData.origin){
- // Select a real front-facing slot; hide that slot as its matching back leaves the ring.
- const available=ringCards.filter(card=>card.visible);
- available.sort((a,b)=>b.getWorldPosition(new THREE.Vector3()).z-a.getWorldPosition(new THREE.Vector3()).z);
- const front=available.slice(0,7).sort((a,b)=>a.getWorldPosition(new THREE.Vector3()).x-b.getWorldPosition(new THREE.Vector3()).x);
- const slot=front[Math.min(front.length-1,Math.floor((j+.5)*front.length/selected.length))];
- mesh.userData.origin=slot.getWorldPosition(new THREE.Vector3());
- mesh.userData.originRotation=slot.getWorldQuaternion(new THREE.Quaternion()).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),Math.PI));
- mesh.userData.originScale=slot.getWorldScale(new THREE.Vector3()).x*.6;
- slot.visible=false;
- }
- const n=selected.length,distance=6.2;
- const height=2*Math.tan(THREE.MathUtils.degToRad(camera.fov/2))*distance;
- const scale=Math.min(n===1?1.05:1,height*camera.aspect*.88/(n*1.5+(n-1)*.18),height*.60/2.4);
- const end=camera.localToWorld(new THREE.Vector3((j-(n-1)/2)*1.68*scale,0,-distance));
- const origin=mesh.userData.origin;
- const control=origin.clone().lerp(end,.45).addScaledVector(new THREE.Vector3(0,1,0).applyQuaternion(camera.quaternion),.55);
- mesh.position.copy(origin).multiplyScalar((1-travel)**2).addScaledVector(control,2*(1-travel)*travel).addScaledVector(end,travel*travel);
- mesh.scale.setScalar(THREE.MathUtils.lerp(mesh.userData.originScale,scale,travel));
- const backRotation=camera.quaternion.clone().multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),Math.PI));
- mesh.quaternion.slerpQuaternions(mesh.userData.originRotation,backRotation,travel);
- if(flip>0){
- const turn=new THREE.Quaternion().setFromEuler(new THREE.Euler(0,Math.PI*(1-flip),(props.selection[j].reversed?Math.PI:0)*flip));
- mesh.quaternion.copy(camera.quaternion).multiply(turn);
- }
- });
- }
- if(!reduced || drawing || elapsed<.15){
- renderer.autoClear=true;renderer.render(scene,camera);
- // Separate depth pass keeps selected cards in front of the retreating ring.
- renderer.autoClear=false;renderer.clearDepth();renderer.render(revealScene,camera);
- renderer.autoClear=true;
- }
- }
+ if(disposed)return;const t=(now-start)/1000;if(t>7.2){finish();return}
+ if(t>3.3&&!revealed){revealed=true;printing.value=true}
+ caption.value=t<2.4?'风起，书页向你而来':t<3.3?'有些文字，正为你停留':'墨落成诗，此刻有了回响';
+ const gather=smooth(t/1.1),escape=smooth((t-2.3)/1.1);
+ pages.forEach((p,i)=>{const chosen=i<props.selection.length,a=i*2.399+t*(1.8+i%3*.14),r=1.1+i%7*.38,edge=i%2?-1:1;
+ p.position.set(Math.cos(a)*r*gather+edge*12*(1-gather),(Math.sin(a)*r*.55+(i/total-.5)*3)*gather+(i%3-1)*8*(1-gather),Math.sin(a)*2.8-2);
+ p.rotation.set(Math.sin(a)*.4,Math.cos(a)*.65,-.48+Math.sin(a+i)*.48);
+ if(chosen){const pull=smooth((t-1.9)/1.1);target.set((i-(props.selection.length-1)/2)*1.5,0,3);p.position.lerp(target,pull);p.rotation.x*=1-pull;p.rotation.y*=1-pull;p.rotation.z*=1-pull}
+ else{p.position.x+=edge*escape*13;p.position.z+=escape*8;p.rotation.z+=edge*escape*1.3}
+ p.material.uniforms.time.value=t;p.material.uniforms.bend.value=(1-(chosen?escape:0))*.85;p.material.uniforms.alpha.value=smooth((t-i*.012)/.45)*(1-smooth((t-(chosen?3:2.7))/.5))});
+ camera.position.set(Math.sin(t*.7)*.32+props.tilt.x*.18,-.12+t*.055+props.tilt.y*.12,12-smooth(t/3)*1.6);camera.lookAt(0,0,0);renderer.render(scene,camera);frame=requestAnimationFrame(tick)}
  frame=requestAnimationFrame(tick);
-});
-function contextLost(e){e.preventDefault();failed.value=true;stage.value='切换到轻量书页';}
-onUnmounted(()=>{
- alive=false;cancelAnimationFrame(frame);observer?.disconnect();
- renderer?.domElement.removeEventListener('webglcontextlost',contextLost);
- resources.forEach(x=>x.dispose());renderer?.dispose();renderer?.forceContextLoss();renderer?.domElement.remove();
+ }catch{release();finish()}
 });
 </script>
-<template>
- <div class="writer-scene" :class="{'is-drawing':selection.length>0}">
-  <div ref="host" class="writer-scene-canvas" @pointerdown="pointerDown" @pointermove="pointerMove" @pointerup="pointerUp" @pointercancel="pointerUp" aria-label="作家塔罗三维书页牌阵"></div>
-  
-  <div v-if="failed" class="scene-fallback" aria-hidden="true"><img v-for="i in 3" :key="i" :src="svgUrl(cardSvg(i,true))" alt=""></div>
-  
-  
- </div>
-</template>
-
-
-
-
-
-
-
-
+<template><div class="page-storm"><div v-if="printing" class="printed-spread" :class="{single:selection.length===1}"><article v-for="(c,j) in selection" :key="c.index" class="printed-card" :style="{'--j':j,'--count':selection.length}" :class="{reversed:c.reversed}"><span class="printed-number">{{getCard(c.index).num}} · {{getCard(c.index).title}}</span><h2>{{getCard(c.index).author}}</h2><blockquote>“{{getCard(c.index).quote}}”</blockquote><small>{{getCard(c.index).keywords}}</small></article></div><div ref="host" class="storm-canvas" aria-hidden="true"/><div class="ink-pool" aria-hidden="true"><i v-for="n in 7" :key="n" :style="{'--n':n}"/></div><div class="ink-letters" aria-hidden="true"><span v-for="(letter,i) in '风月山海时间星辰文字相遇'" :key="i" :style="{'--i':i}">{{letter}}</span></div><p role="status">{{caption}}</p><button class="storm-skip" @click="finish">跳过动画</button></div></template>
+<style scoped>
+.page-storm{position:relative;width:100%;height:100svh;z-index:1;overflow:hidden;pointer-events:none;background:#dce7ec;animation:storm-veil 7.2s linear both;color:#294b60}.storm-canvas{position:absolute;inset:0}.storm-canvas :deep(canvas){display:block}.page-storm p{position:absolute;bottom:8%;width:100%;text-align:center;font:16px 'Songti SC',serif;letter-spacing:.18em;animation:storm-caption 7.2s both}.storm-skip{position:absolute;right:20px;top:calc(24px + env(safe-area-inset-top));pointer-events:auto;border-color:#8da6b3;color:#294b60;background:#e5edf0c9;font-size:12px}
+.ink-pool{position:absolute;left:50%;top:45%;width:1px;height:1px;animation:ink-arrive 2.3s 2.7s both}.ink-pool i{position:absolute;width:240px;height:210px;left:-120px;top:-105px;border-radius:43% 57% 64% 36% / 58% 40% 60% 42%;background:radial-gradient(ellipse,#183d54aa,#416b8580 40%,#64899a25 65%,transparent 72%);transform:rotate(calc(var(--n)*51deg)) translate(calc(var(--n)*5px),calc(var(--n)*3px))}.ink-letters{position:absolute;left:50%;top:45%}.ink-letters span{position:absolute;font:18px serif;opacity:0;animation:ink-gather 1.15s calc(2.65s + var(--i)*.035s) both;--angle:calc(var(--i)*29deg)}
+@keyframes storm-veil{0%,100%{background:#e7eff3}}@keyframes storm-caption{0%,82%{opacity:1}100%{opacity:0}}@keyframes ink-arrive{0%{opacity:0;transform:scale(.02)}25%{opacity:1;transform:scale(.7)}55%{opacity:1;transform:scale(1.8)}100%{opacity:0;transform:scale(2.6)}}@keyframes ink-gather{0%{opacity:0;transform:rotate(var(--angle)) translateX(230px) rotate(calc(-1*var(--angle)))}25%{opacity:.7}100%{opacity:0;transform:rotate(calc(var(--angle) + 75deg)) translateX(0) scale(.2)}}.printed-spread{position:absolute;inset:15% 5% 17%;display:flex;gap:clamp(8px,2vw,24px);align-items:center;justify-content:center;z-index:2}.printed-card{position:relative;flex:1;max-width:230px;aspect-ratio:5/8;padding:24px 16px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;background:#edf3f5;color:#244757;border:1px solid #86a5b4;box-shadow:0 15px 35px #24475715;animation:print-separate 1.5s cubic-bezier(.22,1,.36,1) both;animation-delay:calc(var(--j)*100ms)}.printed-card:after{content:'';position:absolute;inset:7px;border:1px solid #a5bdc8;pointer-events:none}.printed-card h2{font:clamp(14px,2.3vw,25px) 'Songti SC',serif;animation:print-ink .9s .6s both;overflow-wrap:anywhere}.printed-card blockquote{margin:14px 0;font:clamp(12px,1.8vw,20px)/1.9 'Songti SC',serif;animation:print-ink 1.2s 1s both}.printed-number,.printed-card small{font-size:10px;line-height:1.8;animation:print-ink .9s .2s both}.printed-card.reversed{--turn:180deg}.printed-spread.single .printed-card{max-width:260px;padding:32px 24px}.printed-spread.single h2{font-size:26px}.printed-spread.single blockquote{font-size:21px}@keyframes print-separate{0%{opacity:0;transform:translateX(calc((var(--count) - 1 - var(--j)*2)*55%)) scale(.65) rotate(var(--turn,0deg))}35%{opacity:1}100%{opacity:1;transform:translateX(0) scale(1) rotate(var(--turn,0deg))}}@keyframes print-ink{from{opacity:0;clip-path:inset(0 0 100%)}to{opacity:1;clip-path:inset(0)}}@media(max-width:600px){.printed-card{padding:18px 9px}.printed-card blockquote{font-size:12px;line-height:1.65}.printed-card h2{font-size:15px}.printed-card small{font-size:9px}.printed-spread{inset:15% 3% 17%}}@media(prefers-reduced-motion:reduce){.page-storm{display:none}}
+</style>
