@@ -58,9 +58,9 @@ onMounted(()=>{
 .page-storm:has(.single){--spread-width:min(70vw,260px)}
 .storm-canvas{position:absolute;inset:0}.storm-canvas :deep(canvas){display:block}
 .page-storm>p{position:absolute;bottom:8%;width:100%;text-align:center;font:16px 'Songti SC',serif;letter-spacing:.18em}
-/* One baked alpha texture, shared by single and triple draws; no animated filters. */
+/* Restrained blue halo behind the card outline. */
 .ink-composition{position:absolute;left:50%;top:49%;width:var(--spread-width);height:calc(var(--card-width)*1.6);transform:translate(-50%,-50%)}
-.ink-wash{position:absolute;width:120%;height:120%;left:-10%;top:-10%;background:url('../assets/ink-wash.png') center/100% 100% no-repeat;animation:ink-seep 1.25s ease-out both;will-change:transform,opacity}
+.ink-wash{position:absolute;width:120%;height:120%;left:-10%;top:-10%;border-radius:50%;background:radial-gradient(ellipse at 50% 50%,#426e8580 0%,#628ca15c 28%,#91b0c238 48%,#b5cbd51a 62%,transparent 75%);animation:ink-seep 1.25s ease-out both;will-change:transform,opacity}
 .seed-frame{position:absolute;left:50%;top:50%;width:var(--card-width);aspect-ratio:5/8;border:1px solid #86a5b4;transform:translate(-50%,-50%);animation:seed-outline 1.05s .5s both}
 .seed-frame:after{content:'';position:absolute;inset:7px;border:1px solid #a5bdc8}
 .printed-spread{position:absolute;left:50%;top:49%;width:var(--spread-width);display:flex;gap:var(--gap);align-items:center;transform:translate(-50%,-50%);z-index:2}
