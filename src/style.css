@@ -149,3 +149,11 @@
 .writer-table:not(.preview-three) .hero-right{transform:translate(76px,20px) rotate(12deg)}
 @media(max-width:600px){.writer-table:not(.preview-three) .hero-left{transform:translate(-51px,10px) rotate(-10deg)}.writer-table:not(.preview-three) .hero-right{transform:translate(51px,10px) rotate(10deg)}}
 @media(prefers-reduced-motion:reduce){.writer-table .hero-left,.writer-table .hero-right{transition:none}}
+
+/* The back link and close control share the top row of the reading dialog. */
+.detail-modal>.close{position:absolute;top:16px;right:16px;margin:0;z-index:5}
+.detail-modal .detail-back{display:block;min-height:44px;margin:0 48px 0 0;padding:8px 0;text-align:left}
+.detail-modal:has(.detail-back){padding-top:16px}
+.detail-modal:has(.detail-back) .story-head{margin-top:16px}
+.detail-modal:not(:has(.detail-back)) .story-head{padding-top:24px}
+@media(max-width:600px){.detail-modal>.close{top:12px;right:12px}.detail-modal:has(.detail-back){padding-top:12px}}
