@@ -142,3 +142,10 @@
 @media(hover:hover) and (pointer:fine){.landing .console>.primary:hover:after{transform:translateX(120%)}.landing .console>.primary:hover .draw-seal{transform:rotate(45deg)}}
 @media(max-width:600px){.landing .writer-table{height:244px;margin:8px 0 16px}.landing .console{gap:14px 18px}.landing .console>.primary{min-height:112px;padding:20px 28px}.landing .console .draw-title{font-size:24px}.landing .console .draw-title>span{font-size:19px}.landing .console .draw-seal{font-size:58px}.tilt-toggle{margin-top:2px}.site-foot{padding-top:8px}}
 @media(prefers-reduced-motion:reduce){.writer-table{rotate:none;translate:none}.landing .console>.primary:after{display:none}*,*:before,*:after{animation:none!important;transition:none!important}}
+
+/* Reading mode changes the paper spread once, in response to the selection. */
+.writer-table .hero-left,.writer-table .hero-right{transition:transform 420ms var(--motion-ease)}
+.writer-table:not(.preview-three) .hero-left{transform:translate(-76px,20px) rotate(-12deg)}
+.writer-table:not(.preview-three) .hero-right{transform:translate(76px,20px) rotate(12deg)}
+@media(max-width:600px){.writer-table:not(.preview-three) .hero-left{transform:translate(-51px,10px) rotate(-10deg)}.writer-table:not(.preview-three) .hero-right{transform:translate(51px,10px) rotate(10deg)}}
+@media(prefers-reduced-motion:reduce){.writer-table .hero-left,.writer-table .hero-right{transition:none}}
