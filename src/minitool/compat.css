@@ -1,0 +1,82 @@
+/* Chrome 61 / WebView 61 基线回退层。
+   所有规则都用能力查询包裹：新内核不启用，旧内核才取回退布局。
+   现代属性在旧内核会被整条丢弃，因此这里用普通属性补齐。 */
+
+/* aspect-ratio：卡片等固定比例的容器在旧内核用百分比高度盒兜底 */
+@supports not (aspect-ratio: 5 / 8) {
+  .tilt-card { height: 0; padding-bottom: 160%; }
+  .flip-card-inner, .card-side, .card-glint,
+  .flip-card-inner > span { top: 0; right: 0; bottom: 0; left: 0; }
+  .slot-outline { height: 179px; }
+  .hero-card { height: 266px; }
+  .hero-center { height: 291px; }
+  .reveal-card-button { width: 320px; max-width: 80vw; }
+  .drawn img, .story-head img { height: auto; }
+  .detail-card { height: 58vh; max-height: 480px; }
+}
+
+/* inset：逻辑简写在旧内核展开为物理偏移 */
+@supports not (inset: 0) {
+  .options::before { top: 4px; right: auto; bottom: 4px; left: 4px; }
+}
+
+/* svh / dvh：动态视口单位回退到 vh */
+@supports not (height: 1svh) {
+  .draw-experience { min-height: 100vh; }
+  .shuffle-surface { height: calc(100vh - 160px); }
+  .stage-reveal { height: 100vh; }
+  .modal { max-height: 90vh; }
+  .detail-card { height: 58vh; }
+  .detail-modal { max-height: 94vh; }
+  .library-modal { height: 92vh; max-height: 900px; }
+  .scene-modal { max-height: 100vh; }
+  .observatory { min-height: 100vh; }
+  .writer-scene { height: 75vh; }
+  .reveal-card-button { max-width: none; }
+}
+
+/* min() / max() / clamp()：旧内核按档位给固定值 */
+@supports not (width: min(1px, 2px)) {
+  .fan-window { width: 100%; max-width: 880px; }
+  .modal { width: 100%; max-width: 760px; }
+  .detail-modal { width: 100%; max-width: 620px; }
+  .library-modal { width: 100%; max-width: 960px; }
+  .scene-modal { width: 100%; max-width: 1100px; }
+  .poster-image { width: 100%; max-width: 360px; }
+  .reveal-spread { width: 100%; max-width: 960px; }
+  .reveal-spread.single { width: 70vw; max-width: 300px; }
+  .introduction h1 { font-size: 30px; }
+  .brand .brand-title { font-size: 37px; }
+  .stage-reveal { padding: 48px 16px 12px; }
+}
+@media (min-width: 900px) {
+  @supports not (width: min(1px, 2px)) {
+    .introduction h1 { font-size: 44px; }
+    .brand .brand-title { font-size: 54px; }
+  }
+}
+
+/* text-wrap 仅作为排版增强，旧内核保持普通换行 */
+
+/* 修饰性 :has()：由 JS 在父元素加类名兜底 */
+.modal-backdrop.is-scene { padding: 0; background: #eef3fb; }
+
+/* Flex gap：旧内核用相邻兄弟外边距兜底，新内核由 supports-flex-gap 关闭 */
+html:not(.supports-flex-gap) .brand > * + * { margin-left: 16px; }
+html:not(.supports-flex-gap) .options > * + * { margin-left: 10px; }
+html:not(.supports-flex-gap) .reverse > * + * { margin-left: 8px; }
+html:not(.supports-flex-gap) .spread > * + * { margin-left: 38px; }
+html:not(.supports-flex-gap) .result-actions > * + * { margin-left: 18px; }
+html:not(.supports-flex-gap) .story-head > * + * { margin-left: 25px; }
+html:not(.supports-flex-gap) .card-meanings p > * + * { margin-left: 16px; }
+html:not(.supports-flex-gap) .library-token > * + * { margin-left: 10px; }
+html:not(.supports-flex-gap) .chosen-slots > * + * { margin-left: 25px; }
+html:not(.supports-flex-gap) .reveal-positions > * + * { margin-left: 30px; }
+html:not(.supports-flex-gap) .deck-pages > * + * { margin-left: 26px; }
+html:not(.supports-flex-gap) .suit-tabs > * + * { margin-left: 6px; }
+html:not(.supports-flex-gap) .site-foot > * + * { margin-left: 12px; }
+html:not(.supports-flex-gap) .scene-fallback > * + * { margin-left: 10px; }
+html:not(.supports-flex-gap) .card-meanings p { display: flex; }
+@supports not (height: 1svh) {
+  .reveal-spread.single .reveal-card-button { height: 58vh; width: auto; max-width: 80vw; }
+}

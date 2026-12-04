@@ -25,6 +25,8 @@ test('minor ranks and suit captions are separated',()=>{
  assert.equal(cardLayout(writerDeck[34]).heading,'QUEEN');
  assert.equal(cardLayout(writerDeck[35]).heading,'KING');
  for(const c of writerDeck.slice(22)){
-  const layout=cardLayout(c);assert.equal(layout.title,'');assert.match(layout.footer,/^OF (WANDS|CUPS|SWORDS|PENTACLES)$/);
+  const layout=cardLayout(c);assert.equal(layout.title,'');
+  assert.match(layout.footer,/^(ACE|TWO|THREE|FOUR|FIVE|SIX|SEVEN|EIGHT|NINE|TEN|PAGE|KNIGHT|QUEEN|KING) OF (WANDS|CUPS|SWORDS|PENTACLES)$/);
+  assert.match(layout.titleZh,/^(权杖|圣杯|宝剑|星币)(一|二|三|四|五|六|七|八|九|十|侍从|骑士|王后|国王)$/);
  }
 });

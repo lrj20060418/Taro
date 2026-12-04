@@ -6,9 +6,9 @@ import {cardMeaning} from '../src/meanings.mjs';
 import {angularDelta,motionIntensity,shuffleSpeed} from '../src/motion.mjs';
 import {cardTitle,minorNumeral,readingCaption,posterFooter} from '../src/presentation.mjs';
 
-test('export has four separate lines with the actual orientation meaning',()=>{
- assert.deepEqual(readingCaption({index:17,reversed:false},'过去'),['过去','星星','圣埃克苏佩里','正位 / 希望，疗愈']);
- assert.equal(readingCaption({index:0,reversed:true},'现在')[3],'逆位 / 鲁莽，冲动');
+test('export has four separate lines with the card meaning',()=>{
+ assert.deepEqual(readingCaption({index:17,reversed:false},'过去'),['过去','星星','圣埃克苏佩里','希望，疗愈']);
+ assert.equal(readingCaption({index:0,reversed:true},'现在')[3],'鲁莽，冲动');
  assert.equal(cardTitle(22),'权杖一');assert.equal(minorNumeral(22),'I');assert.equal(minorNumeral(35),'XIV');assert.equal(minorNumeral(21),'');
  assert.deepEqual(posterFooter,['箴言与塔罗一同给予你启示','本小工具仅供娱乐与自我探索']);
 });

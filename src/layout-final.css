@@ -1,0 +1,115 @@
+/* 最终布局层：内容垂直居中，点击只改变内容不改变版式高度。 */
+
+/* 页面骨架：页脚贴底，主内容在剩余高度内居中 */
+.observatory{display:flex;flex-direction:column}
+.top{flex-shrink:0}
+.landing,.results{flex:1 1 auto}
+.site-foot{flex-shrink:0;margin-top:auto}
+.results{display:flex;flex-direction:column;min-height:0}
+
+@media(min-height:620px){
+ body .draw-experience.stage-pick{display:flex;flex-direction:column;justify-content:center}
+}
+@media(min-height:540px) and (max-width:600px){
+ body .observatory .landing{justify-content:center}
+}
+@media(min-width:601px){
+ body .observatory .landing{align-content:center}
+}
+@media(min-height:640px){
+ body .observatory .results{justify-content:center}
+}
+
+/* 翻牌前先占住牌名/牌意的位置，避免翻开时把按钮顶下去 */
+body .observatory .card-copy{min-height:104px;overflow:hidden}
+body .observatory .spread.single .card-copy{min-height:108px;overflow:hidden}
+@media(max-width:360px){
+ body .observatory .card-copy{min-height:84px;overflow:hidden}
+ body .observatory .spread.single .card-copy{min-height:88px;overflow:hidden}
+}
+
+/* 三张牌解读：标题较大，正文约三行，分段清楚 */
+body .observatory .results.has-reading{justify-content:flex-start}
+body .observatory .reading-interpretation{width:100%;max-width:560px;margin:12px auto 0;padding:0 2px;text-align:left}
+body .observatory .reading-block+ .reading-block{margin-top:14px}
+body .observatory .reading-block h3{margin:0 0 4px;font-size:16px;line-height:1.4;font-weight:600;letter-spacing:.02em;color:var(--ink)}
+body .observatory .reading-block p{margin:0;font-size:13px;line-height:1.75;color:var(--ink)}
+body .observatory .reading-cue{margin:16px 0 4px;font-size:15px;line-height:1.5;font-weight:600;color:var(--ink)}
+body .observatory .reading-closing{margin:0;font-size:13px;line-height:1.75;color:var(--ink)}
+@media(max-width:360px){
+ body .observatory .reading-block h3{font-size:15px}
+ body .observatory .reading-block p,body .observatory .reading-closing{font-size:12px;line-height:1.7}
+ body .observatory .reading-cue{font-size:14px}
+}
+
+/* 状态行固定高度，按钮文案固定 */
+body .observatory .result-note{min-height:20px;margin:6px auto 0;text-align:center;font-size:11px;line-height:1.45;color:var(--muted)}
+body .observatory .poster-warning,body .observatory .poster-status{min-height:1.5em}
+
+/* 牌册搜索：清除按钮浮在输入框内，不把筛选和牌册往下推 */
+body .observatory .library-search-wrap{position:relative;flex-shrink:0;margin:18px 0 8px}
+body .observatory .library-search-wrap .library-search{width:100%;margin:0;padding-right:58px}
+body .observatory .library-search-wrap .search-clear{position:absolute;right:4px;top:50%;transform:translateY(-50%);margin:0;min-height:36px;padding:4px 9px;border:0;background:transparent;font-size:11px;color:var(--muted)}
+@media(max-width:600px){body .observatory .library-search-wrap{margin:14px 0 6px}}
+
+/* 撤销上一张固定在标题行右侧，不插入新行 */
+body .draw-experience .selection-heading{position:relative}
+body .draw-experience .selection-heading .undo-pick{position:absolute;right:0;top:50%;transform:translateY(-50%);display:flex;align-items:center;justify-content:center;margin:0;padding:6px 8px;min-height:40px;border-bottom:1px solid #8fa4c4;font-size:11px;line-height:1.2}
+
+/* 倾斜状态改为浮动提示，不参与页面排版，避免开启后把内容顶下去 */
+body .observatory .tilt-status{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:30;margin:0;padding:5px 12px;border-radius:999px;background:rgba(238,243,251,.95);color:var(--muted);box-shadow:0 4px 14px #2f4a6b1f;font-size:11px;line-height:1.45;pointer-events:none;white-space:normal;max-width:calc(100vw - 32px);text-align:center}
+/* 只保留自绘的清除按钮，避免 type=search 再出现一个原生叉号 */
+input[type=search]::-webkit-search-cancel-button,
+input[type=search]::-webkit-search-decoration{-webkit-appearance:none;display:none}
+
+/* 自定义确认框：替代 window.confirm，避免容器原生弹窗被裁切 */
+.confirm-backdrop{position:fixed;inset:0;z-index:1200;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(30,43,58,.48)}
+.confirm-dialog{width:min(320px,100%);padding:22px;border:1px solid #c9c8c1;border-radius:10px;background:#f7f6f2;box-shadow:0 18px 50px #16283840;color:var(--ink)}
+.confirm-dialog p{margin:0;font-size:14px;line-height:1.7}
+.confirm-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+.confirm-actions button{min-height:44px;padding:10px 16px;border-radius:4px;font-size:13px;font-weight:600;letter-spacing:.04em}
+.confirm-cancel{color:var(--muted)}
+.confirm-ok{background:var(--accent);color:#fff}
+
+/* 页头：品牌副标题与右侧导航底部对齐 */
+body .observatory .top{align-items:flex-end}
+body .observatory .header-actions{align-self:flex-end;display:flex;align-items:flex-end;gap:16px;padding-bottom:0}
+body .observatory .header-actions .text-button{display:inline-flex;align-items:flex-end;justify-content:center;min-height:44px;padding:4px 0 2px;line-height:1.1}
+
+/* 牌册弹层改为约 2/3 屏，内部随之收紧 */
+body .observatory .library-modal{height:66svh;max-height:66svh;min-height:320px}
+body .observatory .library-modal h2{font-size:22px}
+body .observatory .library-modal .library-search{font-size:13px;padding:9px 11px}
+body .observatory .library-modal .library-filter button,
+body .observatory .library-modal .filter-label{font-size:12px}
+body .observatory .library-token{height:64%}
+body .observatory .library-modal .library-title{font-size:10px}
+body .observatory .library-modal .library-author{font-size:9px}
+@media(max-width:600px){
+ body .observatory .library-modal{height:66svh;max-height:66svh;padding:14px 14px 8px}
+ body .observatory .library-modal .library-search{font-size:12px;padding:8px 10px}
+ body .observatory .library-modal h2{font-size:21px}
+}
+
+/* 首页八芒星：取自牌背的橙色 */
+body .observatory .console .draw-seal{color:#f0782f}
+
+/* 全站纸张背景（用户提供的手工纸纹理） */
+html{background:#e8eef7}
+body{background:#e8eef7 url('./assets/paper-bg.webp') center/cover no-repeat fixed;line-break:strict}
+body::before{content:"";position:fixed;top:0;right:0;bottom:0;left:0;z-index:-1;background:#e8eef7 url('./assets/paper-bg.webp') center/cover no-repeat;pointer-events:none}
+body .observatory{background:transparent}
+body .draw-experience{background:#eef2f7 url('./assets/paper-bg.webp') center/cover no-repeat}
+body .observatory p,body .observatory h1,body .observatory h2,body .observatory h3,body .draw-experience p{word-break:normal;overflow-wrap:break-word}
+@media(max-width:360px){
+ body .observatory .library-modal .library-filter{gap:4px}
+ body .observatory .library-modal .library-filter button,
+ body .observatory .library-modal .filter-label{font-size:11px;padding-left:4px;padding-right:4px;min-width:0}
+}
+@media(max-width:600px){
+ body .observatory .library-modal .library-filter{column-gap:4px;row-gap:0}
+}
+
+/* 弹层也使用同一张纸纹，避免浅蓝面板与整页纸背景脱节 */
+body .observatory .modal{background:#f4f2ec url('./assets/paper-bg.webp') center/cover;border-color:#c9c8c1}
+body .observatory .modal .library-search{background:rgba(255,255,255,.72)}

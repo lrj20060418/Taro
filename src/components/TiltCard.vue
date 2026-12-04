@@ -7,11 +7,11 @@ const surface=computed(()=>({transform:props.flipped?`rotateX(${-props.tilt.y*9}
 </script>
 <template><span class="tilt-card" :class="{'is-flipped':flipped}" :style="surface"><span class="flip-card-inner"><span class="card-side card-back"><img :src="cardBackUrl" alt="牌背" width="600" height="960" draggable="false"></span><span class="card-side card-front"><img :src="cardArtUrl(index)" :class="{reversed}" :alt="flipped?cardTitle(index):''" width="600" height="960" draggable="false"><span class="card-glint" aria-hidden="true"></span></span></span></span></template>
 <style scoped>
-.tilt-card{display:block;position:relative;width:100%;aspect-ratio:5/8;transform-style:preserve-3d;transition:transform 140ms ease-out;filter:drop-shadow(0 10px 14px #18344724)}
+.tilt-card{display:block;position:relative;width:100%;aspect-ratio:5/8;transform-style:preserve-3d;transition:transform 140ms ease-out;filter:drop-shadow(0 10px 14px #2f4a6b24)}
 .flip-card-inner{position:absolute;inset:0;display:block;transform-style:preserve-3d;transition:transform 750ms cubic-bezier(.2,.65,.2,1)}
 .is-flipped .flip-card-inner{transform:rotateY(180deg)}
-.card-side{display:block;position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:2px;overflow:hidden;background:#080e17}
+.card-side{display:block;position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:2px;overflow:hidden;background:#eef3fb}
 .card-front{transform:rotateY(180deg)}.card-side img{display:block;width:100%;height:100%;object-fit:contain}.card-side img.reversed{transform:rotate(180deg)}
-.card-glint{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at var(--glint-x) var(--glint-y),#d8edf91c,transparent 68%);mix-blend-mode:screen}
+.card-glint{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at var(--glint-x) var(--glint-y),#dbe8fb1c,transparent 68%);mix-blend-mode:screen}
 @media(prefers-reduced-motion:reduce){.tilt-card,.flip-card-inner{transition:none}.tilt-card{transform:none!important}.card-glint{display:none}}
 </style>

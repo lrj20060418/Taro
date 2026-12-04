@@ -3,3 +3,7 @@ node_modules/
 .DS_Store
 design-preview/
 docs/research/phone-preview.md
+
+minitool-dist/
+dist-zip/
+package-lock.json

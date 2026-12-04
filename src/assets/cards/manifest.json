@@ -3,7 +3,9 @@
     "index": 0,
     "heading": "0",
     "title": "愚人",
+    "titleZh": "愚人",
     "footer": "The Fool",
+    "footerZh": "",
     "token": "major-00",
     "extraRays": true,
     "quote": "未来是黑暗的，我想，这就是未来最好的样子。",
@@ -13,51 +15,58 @@
       "这就是未来最好的样子。"
     ],
     "tokenSize": [
-      59.49948852469809,
-      47.28436174148192
+      46.97328041423533,
+      37.329759269590994
     ]
   },
   {
     "index": 1,
     "heading": "I",
     "title": "魔术师",
+    "titleZh": "魔术师",
     "footer": "The Magician",
+    "footerZh": "",
     "token": "major-01",
     "extraRays": true,
     "quote": "我用什么才能留住你？我给你一个久久地望着孤月的人的悲哀。",
     "author": "博尔赫斯",
     "lines": [
-      "我用什么才能留住你？我给你一",
-      "个久久地望着孤月的人的悲哀。"
+      "我用什么才能留住你？",
+      "我给你一个久久地望",
+      "着孤月的人的悲哀。"
     ],
     "tokenSize": [
-      44.26128541650847,
-      61.78137756054307
+      34.94312006566458,
+      48.77477175832348
     ]
   },
   {
     "index": 2,
     "heading": "II",
     "title": "女祭司",
+    "titleZh": "女祭司",
     "footer": "The High Priestess",
+    "footerZh": "",
     "token": "major-02",
     "extraRays": true,
-    "quote": "万种豪华原是幻，何尝造孽，何是风流？曲终人散有谁留。",
+    "quote": "假作真时真亦假，无为有处有还无。",
     "author": "曹雪芹",
     "lines": [
-      "万种豪华原是幻，何尝造孽，",
-      "何是风流？曲终人散有谁留。"
+      "假作真时真亦假，",
+      "无为有处有还无。"
     ],
     "tokenSize": [
-      54.45559992582001,
-      53.014975589158105
+      42.99126309933159,
+      41.85392809670377
     ]
   },
   {
     "index": 3,
     "heading": "III",
     "title": "女皇",
+    "titleZh": "女皇",
     "footer": "The Empress",
+    "footerZh": "",
     "token": "major-03",
     "extraRays": true,
     "quote": "悲壮是一种完成，苍凉则是一种启示。",
@@ -67,71 +76,82 @@
       "苍凉则是一种启示。"
     ],
     "tokenSize": [
-      45.335798950827176,
-      60.99725677020384
+      35.791420224337244,
+      48.155729029108294
     ]
   },
   {
     "index": 4,
     "heading": "IV",
     "title": "皇帝",
+    "titleZh": "皇帝",
     "footer": "The Emperor",
+    "footerZh": "",
     "token": "major-04",
     "extraRays": true,
     "quote": "当我沉默着的时候，我觉得充实；我将开口，同时感到空虚。",
     "author": "鲁迅",
     "lines": [
-      "当我沉默着的时候，我觉得充实；",
-      "我将开口，同时感到空虚。"
+      "当我沉默着的时候，",
+      "我觉得充实；我将开口，",
+      "同时感到空虚。"
     ],
     "tokenSize": [
-      37.50865745636922,
-      66.09917258045485
+      29.612097991870442,
+      52.1835573003591
     ]
   },
   {
     "index": 5,
     "heading": "V",
     "title": "教皇",
+    "titleZh": "教皇",
     "footer": "The Hierophant",
+    "footerZh": "",
     "token": "major-05",
     "extraRays": true,
     "quote": "世界上尽管有许多大街小巷，但全都通往同一个殿堂。……最后的一步却靠你自己完成。",
     "author": "黑塞",
     "lines": [
-      "世界上尽管有许多大街小巷，",
-      "但全都通往同一个殿堂。……",
+      "世界上尽管有许多",
+      "大街小巷，但全都通",
+      "往同一个殿堂。……",
       "最后的一步却靠你自己完成。"
     ],
     "tokenSize": [
-      54.504437755095665,
-      52.96476437218335
+      43.02981928033868,
+      41.81428766225002
     ]
   },
   {
     "index": 6,
     "heading": "VI",
     "title": "恋人",
+    "titleZh": "恋人",
     "footer": "The Lovers",
+    "footerZh": "",
     "token": "major-06",
     "extraRays": true,
     "quote": "他们彼此深信，是瞬间迸发的热情使他们相遇。这样的笃定是美丽的，但变化无常更是美丽。",
     "author": "辛波斯卡",
     "lines": [
-      "他们彼此深信，是瞬间迸发的",
-      "热情使他们相遇。这样的笃定是",
-      "美丽的，但变化无常更是美丽。"
+      "他们彼此深信，是瞬间",
+      "迸发的热情使他们相遇。",
+      "这样的笃定是美丽的，",
+      "但变化无常更是美丽。"
     ],
     "tokenSize": [
-      41.00170241217189,
-      63.991096250210454
+      32.369765062240965,
+      50.51928651332405
     ]
   },
   {
     "index": 7,
     "heading": "VII",
     "title": "战车",
+    "titleZh": "战车",
     "footer": "The Chariot",
+    "footerZh": "",
     "token": "major-07",
     "extraRays": true,
     "quote": "必须想象西西弗是幸福的。",
@@ -140,15 +160,17 @@
       "必须想象西西弗是幸福的。"
     ],
     "tokenSize": [
-      43.905736779066046,
-      62.03455712655138
+      34.66242377294688,
+      48.97465036306688
     ]
   },
   {
     "index": 8,
     "heading": "VIII",
     "title": "力量",
+    "titleZh": "力量",
     "footer": "Strength",
+    "footerZh": "",
     "token": "major-08",
     "extraRays": true,
     "quote": "你只消写出一句真实的句子来就行。写出你心目中最最真实的句子。",
@@ -159,15 +181,17 @@
       "目中最最真实的句子。"
     ],
     "tokenSize": [
-      56.369496744427934,
-      50.97528652965014
+      44.502234271916784,
+      40.24364726025011
     ]
   },
   {
     "index": 9,
     "heading": "IX",
     "title": "隐士",
+    "titleZh": "隐士",
     "footer": "The Hermit",
+    "footerZh": "",
     "token": "major-09",
     "extraRays": true,
     "quote": "自由是孤立的可能性。",
@@ -176,15 +200,17 @@
       "自由是孤立的可能性。"
     ],
     "tokenSize": [
-      47.68966236391532,
-      59.17513078663838
+      37.649733445196304,
+      46.71720851576714
     ]
   },
   {
     "index": 10,
     "heading": "X",
     "title": "命运之轮",
+    "titleZh": "命运之轮",
     "footer": "Wheel of Fortune",
+    "footerZh": "",
     "token": "major-10",
     "extraRays": true,
     "quote": "我们生活在一个一切都可能发生的时代。",
@@ -194,33 +220,37 @@
       "都可能发生的时代。"
     ],
     "tokenSize": [
-      54.23691023029382,
-      53.23868488863197
+      42.81861333970564,
+      42.03054070155155
     ]
   },
   {
     "index": 11,
     "heading": "XI",
     "title": "正义",
+    "titleZh": "正义",
     "footer": "Justice",
+    "footerZh": "",
     "token": "major-11",
     "extraRays": true,
     "quote": "我是自由的，那就是我迷失的原因。",
     "author": "卡夫卡",
     "lines": [
-      "我是自由的，那就",
-      "是我迷失的原因。"
+      "我是自由的，",
+      "那就是我迷失的原因。"
     ],
     "tokenSize": [
-      27.08029197080292,
-      70
+      21.648186742734563,
+      55.95852044820066
     ]
   },
   {
     "index": 12,
     "heading": "XII",
     "title": "倒吊人",
+    "titleZh": "倒吊人",
     "footer": "The Hanged Man",
+    "footerZh": "",
     "token": "major-12",
     "extraRays": true,
     "quote": "没有比良心的自由更诱人，也没有比它更痛苦。",
@@ -230,33 +260,38 @@
       "也没有比它更痛苦。"
     ],
     "tokenSize": [
-      30.866523420062023,
-      69.44967769513956
+      24.368307963206856,
+      54.82869291721543
     ]
   },
   {
     "index": 13,
     "heading": "XIII",
     "title": "死神",
+    "titleZh": "死神",
     "footer": "Death",
+    "footerZh": "",
     "token": "major-13",
     "extraRays": true,
     "quote": "伊凡·伊里奇的生活历史是最简单、最平凡，也是最可怕的。",
     "author": "托尔斯泰",
     "lines": [
-      "伊凡·伊里奇的生活历史是最",
-      "简单、最平凡，也是最可怕的。"
+      "伊凡·伊里奇的生",
+      "活历史是最简单、",
+      "最平凡，也是最可怕的。"
     ],
     "tokenSize": [
-      52.84711033343518,
-      54.61852185299166
+      41.721402894817246,
+      43.11988567341447
     ]
   },
   {
     "index": 14,
     "heading": "XIV",
     "title": "节制",
+    "titleZh": "节制",
     "footer": "Temperance",
+    "footerZh": "",
     "token": "major-14",
     "extraRays": true,
     "quote": "理论是灰色的，而生命之树常青。",
@@ -266,15 +301,17 @@
       "而生命之树常青。"
     ],
     "tokenSize": [
-      43.186299258927754,
-      62.53753717822871
+      34.09444678336401,
+      49.37173987754898
     ]
   },
   {
     "index": 15,
     "heading": "XV",
     "title": "恶魔",
+    "titleZh": "恶魔",
     "footer": "The Devil",
+    "footerZh": "",
     "token": "major-15",
     "extraRays": true,
     "quote": "我是伤口，又是刀！",
@@ -283,15 +320,17 @@
       "我是伤口，又是刀！"
     ],
     "tokenSize": [
-      54.39143820663205,
-      53.080801141412
+      42.94060911049899,
+      41.905895637956846
     ]
   },
   {
     "index": 16,
     "heading": "XVI",
     "title": "塔",
+    "titleZh": "塔",
     "footer": "The Tower",
+    "footerZh": "",
     "token": "major-16",
     "extraRays": true,
     "quote": "四月是最残忍的月份。",
@@ -300,15 +339,17 @@
       "四月是最残忍的月份。"
     ],
     "tokenSize": [
-      40.32856621036984,
-      64.4174413293156
+      31.838341745028824,
+      50.8558747336702
     ]
   },
   {
     "index": 17,
     "heading": "XVII",
     "title": "星星",
+    "titleZh": "星星",
     "footer": "The Star",
+    "footerZh": "",
     "token": "major-17",
     "extraRays": true,
     "quote": "你要驯服一个人，就要冒着掉眼泪的危险。",
@@ -318,15 +359,17 @@
       "就要冒着掉眼泪的危险。"
     ],
     "tokenSize": [
-      51.81468652704407,
-      55.59890520598549
+      40.906331468719,
+      43.893872531041175
     ]
   },
   {
     "index": 18,
     "heading": "XVIII",
     "title": "月亮",
+    "titleZh": "月亮",
     "footer": "The Moon",
+    "footerZh": "",
     "token": "major-18",
     "extraRays": true,
     "quote": "所有我们所见或似乎所见，都不过是梦中之梦。",
@@ -336,15 +379,17 @@
       "都不过是梦中之梦。"
     ],
     "tokenSize": [
-      42.31894271172421,
-      63.12770459759965
+      33.40969161451911,
+      49.837661524420774
     ]
   },
   {
     "index": 19,
     "heading": "XIX",
     "title": "太阳",
+    "titleZh": "太阳",
     "footer": "The Sun",
+    "footerZh": "",
     "token": "major-19",
     "extraRays": false,
     "quote": "我辽阔博大，我包罗万象。",
@@ -353,141 +398,160 @@
       "我辽阔博大，我包罗万象。"
     ],
     "tokenSize": [
-      104.04669260700388,
-      140
+      83.23735408560312,
+      112
     ]
   },
   {
     "index": 20,
     "heading": "XX",
     "title": "审判",
+    "titleZh": "审判",
     "footer": "Judgement",
+    "footerZh": "",
     "token": "major-20",
     "extraRays": true,
     "quote": "谁控制了过去，谁就控制了未来；谁控制了现在，谁就控制了过去。",
     "author": "奥威尔",
     "lines": [
-      "谁控制了过去，谁就控",
-      "制了未来；谁控制了现",
-      "在，谁就控制了过去。"
+      "谁控制了过去，谁就控制",
+      "了未来；谁控制了现在，",
+      "谁就控制了过去。"
     ],
     "tokenSize": [
-      50.79118990290738,
-      56.535431618117144
+      40.09830781808477,
+      44.63323548798722
     ]
   },
   {
     "index": 21,
     "heading": "XXI",
     "title": "世界",
+    "titleZh": "世界",
     "footer": "The World",
+    "footerZh": "",
     "token": "major-21",
     "extraRays": true,
     "quote": "世界新生伊始，许多事物还没有名字，提到的时候尚需用手指指点点。",
     "author": "马尔克斯",
     "lines": [
-      "世界新生伊始，许多事",
-      "物还没有名字，提到的",
-      "时候尚需用手指指点点。"
+      "世界新生伊始，",
+      "许多事物还没有名字，提到",
+      "的时候尚需用手指指点点。"
     ],
     "tokenSize": [
-      45.917073988714854,
-      60.560897585115804
+      36.25032157003804,
+      47.81123493561774
     ]
   },
   {
     "index": 22,
     "heading": "ACE",
     "title": "",
-    "footer": "OF WANDS",
+    "titleZh": "权杖一",
+    "footer": "ACE OF WANDS",
+    "footerZh": "权杖",
     "token": "wands",
     "extraRays": true,
-    "quote": "我，站在这里／没有别的选择／在我倒下的地方／将会有另一个人站起。",
+    "quote": "没有别的选择／在我倒下的地方／将会有另一个人站起。",
     "author": "北岛",
     "lines": [
-      "我，站在这里／没有别",
-      "的选择／在我倒下的地方",
-      "／将会有另一个人站起。"
+      "没有别的选择／在",
+      "我倒下的地方／将",
+      "会有另一个人站起。"
     ],
     "tokenSize": [
-      14.542635658914728,
-      70
+      11.634108527131783,
+      56
     ]
   },
   {
     "index": 23,
     "heading": "TWO",
     "title": "",
-    "footer": "OF WANDS",
+    "titleZh": "权杖二",
+    "footer": "TWO OF WANDS",
+    "footerZh": "权杖",
     "token": "wands",
     "extraRays": true,
     "quote": "我学会了简单、明智地生活。",
     "author": "阿赫玛托娃",
     "lines": [
-      "我学会了简单、明智地生活。"
+      "我学会了简单、",
+      "明智地生活。"
     ],
     "tokenSize": [
-      14.542635658914728,
-      70
+      11.634108527131783,
+      56
     ]
   },
   {
     "index": 24,
     "heading": "THREE",
     "title": "",
-    "footer": "OF WANDS",
+    "titleZh": "权杖三",
+    "footer": "THREE OF WANDS",
+    "footerZh": "权杖",
     "token": "wands",
     "extraRays": true,
-    "quote": "我们不需要做梦，我们需要远见。",
+    "quote": "一个人无法预见未来，这也许是一件好事。",
     "author": "阿加莎·克里斯蒂",
     "lines": [
-      "我们不需要做梦，",
-      "我们需要远见。"
+      "一个人无法预见未来，",
+      "这也许是一件好事。"
     ],
     "tokenSize": [
-      14.542635658914728,
-      70
+      11.634108527131783,
+      56
     ]
   },
   {
     "index": 25,
     "heading": "FOUR",
     "title": "",
-    "footer": "OF WANDS",
+    "titleZh": "权杖四",
+    "footer": "FOUR OF WANDS",
+    "footerZh": "权杖",
     "token": "wands",
     "extraRays": true,
     "quote": "世上没有比家乡更甜蜜的东西。",
     "author": "荷马",
     "lines": [
-      "世上没有比家乡更甜蜜的东西。"
+      "世上没有比家乡",
+      "更甜蜜的东西。"
     ],
     "tokenSize": [
-      14.542635658914728,
-      70
+      11.634108527131783,
+      56
     ]
   },
   {
     "index": 26,
     "heading": "FIVE",
     "title": "",
-    "footer": "OF WANDS",
+    "titleZh": "权杖五",
+    "footer": "FIVE OF WANDS",
+    "footerZh": "权杖",
     "token": "wands",
     "extraRays": true,
     "quote": "清晨的黑色牛奶我们在傍晚喝。",
     "author": "保罗·策兰",
     "lines": [
-      "清晨的黑色牛奶我们在傍晚喝。"
+      "清晨的黑色牛奶",
+      "我们在傍晚喝。"
     ],
     "tokenSize": [
-      14.542635658914728,
-      70
+      11.634108527131783,
+      56
     ]
   },
   {
     "index": 27,
     "heading": "SIX",
     "title": "",
-    "footer": "OF WANDS",
+    "titleZh": "权杖六",
+    "footer": "SIX OF WANDS",
+    "footerZh": "权杖",
     "token": "wands",
     "extraRays": true,
     "quote": "我回到了我的城市，熟悉如眼泪。",
@@ -497,68 +561,78 @@
       "熟悉如眼泪。"
     ],
     "tokenSize": [
-      14.542635658914728,
-      70
+      11.634108527131783,
+      56
     ]
   },
   {
     "index": 28,
     "heading": "SEVEN",
     "title": "",
-    "footer": "OF WANDS",
+    "titleZh": "权杖七",
+    "footer": "SEVEN OF WANDS",
+    "footerZh": "权杖",
     "token": "wands",
     "extraRays": true,
     "quote": "怀疑不是一种愉快的精神状态，但深信不疑却是一件荒谬的事。",
     "author": "伏尔泰",
     "lines": [
-      "怀疑不是一种愉快的精神状态，",
-      "但深信不疑却是一件荒谬的事。"
+      "怀疑不是一种愉快的",
+      "精神状态，但深信不",
+      "疑却是一件荒谬的事。"
     ],
     "tokenSize": [
-      14.542635658914728,
-      70
+      11.634108527131783,
+      56
     ]
   },
   {
     "index": 29,
     "heading": "EIGHT",
     "title": "",
-    "footer": "OF WANDS",
+    "titleZh": "权杖八",
+    "footer": "EIGHT OF WANDS",
+    "footerZh": "权杖",
     "token": "wands",
     "extraRays": true,
-    "quote": "时代容易把人抛，绿了樱桃，红了芭蕉。",
+    "quote": "从前的日色变得慢，车，马，邮件都慢。",
     "author": "木心",
     "lines": [
-      "时代容易把人抛，",
-      "绿了樱桃，红了芭蕉。"
+      "从前的日色变得慢，",
+      "车，马，邮件都慢。"
     ],
     "tokenSize": [
-      14.542635658914728,
-      70
+      11.634108527131783,
+      56
     ]
   },
   {
     "index": 30,
     "heading": "NINE",
     "title": "",
-    "footer": "OF WANDS",
+    "titleZh": "权杖九",
+    "footer": "NINE OF WANDS",
+    "footerZh": "权杖",
     "token": "wands",
     "extraRays": true,
     "quote": "我拒绝接受人类末日的说法。",
     "author": "福克纳",
     "lines": [
-      "我拒绝接受人类末日的说法。"
+      "我拒绝接受人",
+      "类末日的说法。"
     ],
     "tokenSize": [
-      14.542635658914728,
-      70
+      11.634108527131783,
+      56
     ]
   },
   {
     "index": 31,
     "heading": "TEN",
     "title": "",
-    "footer": "OF WANDS",
+    "titleZh": "权杖十",
+    "footer": "TEN OF WANDS",
+    "footerZh": "权杖",
     "token": "wands",
     "extraRays": true,
     "quote": "这是最好的时代，也是最坏的时代。",
@@ -568,15 +642,17 @@
       "也是最坏的时代。"
     ],
     "tokenSize": [
-      14.542635658914728,
-      70
+      11.634108527131783,
+      56
     ]
   },
   {
     "index": 32,
     "heading": "PAGE",
     "title": "",
-    "footer": "OF WANDS",
+    "titleZh": "权杖侍从",
+    "footer": "PAGE OF WANDS",
+    "footerZh": "权杖",
     "token": "wands",
     "extraRays": true,
     "quote": "我即他者。",
@@ -585,15 +661,17 @@
       "我即他者。"
     ],
     "tokenSize": [
-      14.542635658914728,
-      70
+      11.634108527131783,
+      56
     ]
   },
   {
     "index": 33,
     "heading": "KNIGHT",
     "title": "",
-    "footer": "OF WANDS",
+    "titleZh": "权杖骑士",
+    "footer": "KNIGHT OF WANDS",
+    "footerZh": "权杖",
     "token": "wands",
     "extraRays": true,
     "quote": "人人为我，我为人人。",
@@ -602,15 +680,17 @@
       "人人为我，我为人人。"
     ],
     "tokenSize": [
-      14.542635658914728,
-      70
+      11.634108527131783,
+      56
     ]
   },
   {
     "index": 34,
     "heading": "QUEEN",
     "title": "",
-    "footer": "OF WANDS",
+    "titleZh": "权杖王后",
+    "footer": "QUEEN OF WANDS",
+    "footerZh": "权杖",
     "token": "wands",
     "extraRays": true,
     "quote": "我愿和你一起生活，在某个小镇，共享无尽的黄昏和绵绵不绝的钟声。",
@@ -621,15 +701,17 @@
       "黄昏和绵绵不绝的钟声。"
     ],
     "tokenSize": [
-      14.542635658914728,
-      70
+      11.634108527131783,
+      56
     ]
   },
   {
     "index": 35,
     "heading": "KING",
     "title": "",
-    "footer": "OF WANDS",
+    "titleZh": "权杖国王",
+    "footer": "KING OF WANDS",
+    "footerZh": "权杖",
     "token": "wands",
     "extraRays": true,
     "quote": "责任始于梦中。",
@@ -638,33 +720,38 @@
       "责任始于梦中。"
     ],
     "tokenSize": [
-      14.542635658914728,
-      70
+      11.634108527131783,
+      56
     ]
   },
   {
     "index": 36,
     "heading": "ACE",
     "title": "",
-    "footer": "OF CUPS",
+    "titleZh": "圣杯一",
+    "footer": "ACE OF CUPS",
+    "footerZh": "圣杯",
     "token": "cups",
     "extraRays": true,
     "quote": "等我发觉我自己开始爱上你的时候，我已是走了一半路了。",
     "author": "简·奥斯汀",
     "lines": [
-      "等我发觉我自己开始爱上你的",
-      "时候，我已是走了一半路了。"
+      "等我发觉我自己开",
+      "始爱上你的时候，",
+      "我已是走了一半路了。"
     ],
     "tokenSize": [
-      37.692704510243175,
-      65.99439390359983
+      29.7573982975604,
+      52.10083729231565
     ]
   },
   {
     "index": 37,
     "heading": "TWO",
     "title": "",
-    "footer": "OF CUPS",
+    "titleZh": "圣杯二",
+    "footer": "TWO OF CUPS",
+    "footerZh": "圣杯",
     "token": "cups",
     "extraRays": true,
     "quote": "他比我更像我自己。",
@@ -673,15 +760,17 @@
       "他比我更像我自己。"
     ],
     "tokenSize": [
-      37.692704510243175,
-      65.99439390359983
+      29.7573982975604,
+      52.10083729231565
     ]
   },
   {
     "index": 38,
     "heading": "THREE",
     "title": "",
-    "footer": "OF CUPS",
+    "titleZh": "圣杯三",
+    "footer": "THREE OF CUPS",
+    "footerZh": "圣杯",
     "token": "cups",
     "extraRays": true,
     "quote": "因为他是他，因为我是我。",
@@ -690,15 +779,17 @@
       "因为他是他，因为我是我。"
     ],
     "tokenSize": [
-      37.692704510243175,
-      65.99439390359983
+      29.7573982975604,
+      52.10083729231565
     ]
   },
   {
     "index": 39,
     "heading": "FOUR",
     "title": "",
-    "footer": "OF CUPS",
+    "titleZh": "圣杯四",
+    "footer": "FOUR OF CUPS",
+    "footerZh": "圣杯",
     "token": "cups",
     "extraRays": true,
     "quote": "我灵魂中有某种东西在起作用，我却不明白。",
@@ -708,33 +799,37 @@
       "起作用，我却不明白。"
     ],
     "tokenSize": [
-      37.692704510243175,
-      65.99439390359983
+      29.7573982975604,
+      52.10083729231565
     ]
   },
   {
     "index": 40,
     "heading": "FIVE",
     "title": "",
-    "footer": "OF CUPS",
+    "titleZh": "圣杯五",
+    "footer": "FIVE OF CUPS",
+    "footerZh": "圣杯",
     "token": "cups",
     "extraRays": true,
     "quote": "欢愉总将手放在唇边，随时道别。",
     "author": "济慈",
     "lines": [
-      "欢愉总将手放在",
-      "唇边，随时道别。"
+      "欢愉总将手放在唇边，",
+      "随时道别。"
     ],
     "tokenSize": [
-      37.692704510243175,
-      65.99439390359983
+      29.7573982975604,
+      52.10083729231565
     ]
   },
   {
     "index": 41,
     "heading": "SIX",
     "title": "",
-    "footer": "OF CUPS",
+    "titleZh": "圣杯六",
+    "footer": "SIX OF CUPS",
+    "footerZh": "圣杯",
     "token": "cups",
     "extraRays": true,
     "quote": "那些日子就像是暴风雪之晨的白色雪花一样，被疾风吹得离我而去。",
@@ -745,33 +840,38 @@
       "被疾风吹得离我而去。"
     ],
     "tokenSize": [
-      37.692704510243175,
-      65.99439390359983
+      29.7573982975604,
+      52.10083729231565
     ]
   },
   {
     "index": 42,
     "heading": "SEVEN",
     "title": "",
-    "footer": "OF CUPS",
+    "titleZh": "圣杯七",
+    "footer": "SEVEN OF CUPS",
+    "footerZh": "圣杯",
     "token": "cups",
     "extraRays": true,
     "quote": "每次我在描述一座城市时，我总是在说关于威尼斯的事情。",
     "author": "卡尔维诺",
     "lines": [
       "每次我在描述一座城市时，",
-      "我总是在说关于威尼斯的事情。"
+      "我总是在说关于",
+      "威尼斯的事情。"
     ],
     "tokenSize": [
-      37.692704510243175,
-      65.99439390359983
+      29.7573982975604,
+      52.10083729231565
     ]
   },
   {
     "index": 43,
     "heading": "EIGHT",
     "title": "",
-    "footer": "OF CUPS",
+    "titleZh": "圣杯八",
+    "footer": "EIGHT OF CUPS",
+    "footerZh": "圣杯",
     "token": "cups",
     "extraRays": true,
     "quote": "与其在悬崖上展览千年／不如在爱人肩头痛哭一晚。",
@@ -781,15 +881,17 @@
       "不如在爱人肩头痛哭一晚。"
     ],
     "tokenSize": [
-      37.692704510243175,
-      65.99439390359983
+      29.7573982975604,
+      52.10083729231565
     ]
   },
   {
     "index": 44,
     "heading": "NINE",
     "title": "",
-    "footer": "OF CUPS",
+    "titleZh": "圣杯九",
+    "footer": "NINE OF CUPS",
+    "footerZh": "圣杯",
     "token": "cups",
     "extraRays": true,
     "quote": "我孤独地漫游，像一朵云。",
@@ -798,15 +900,17 @@
       "我孤独地漫游，像一朵云。"
     ],
     "tokenSize": [
-      37.692704510243175,
-      65.99439390359983
+      29.7573982975604,
+      52.10083729231565
     ]
   },
   {
     "index": 45,
     "heading": "TEN",
     "title": "",
-    "footer": "OF CUPS",
+    "titleZh": "圣杯十",
+    "footer": "TEN OF CUPS",
+    "footerZh": "圣杯",
     "token": "cups",
     "extraRays": true,
     "quote": "一切充满了善，然而到处是不凑巧。",
@@ -816,15 +920,17 @@
       "然而到处是不凑巧。"
     ],
     "tokenSize": [
-      37.692704510243175,
-      65.99439390359983
+      29.7573982975604,
+      52.10083729231565
     ]
   },
   {
     "index": 46,
     "heading": "PAGE",
     "title": "",
-    "footer": "OF CUPS",
+    "titleZh": "圣杯侍从",
+    "footer": "PAGE OF CUPS",
+    "footerZh": "圣杯",
     "token": "cups",
     "extraRays": true,
     "quote": "如果你不知道想去哪儿，那么走哪条路都无所谓。",
@@ -834,15 +940,17 @@
       "那么走哪条路都无所谓。"
     ],
     "tokenSize": [
-      37.692704510243175,
-      65.99439390359983
+      29.7573982975604,
+      52.10083729231565
     ]
   },
   {
     "index": 47,
     "heading": "KNIGHT",
     "title": "",
-    "footer": "OF CUPS",
+    "titleZh": "圣杯骑士",
+    "footer": "KNIGHT OF CUPS",
+    "footerZh": "圣杯",
     "token": "cups",
     "extraRays": true,
     "quote": "自由是上天赐予人类最珍贵的礼物之一。",
@@ -852,51 +960,59 @@
       "最珍贵的礼物之一。"
     ],
     "tokenSize": [
-      37.692704510243175,
-      65.99439390359983
+      29.7573982975604,
+      52.10083729231565
     ]
   },
   {
     "index": 48,
     "heading": "QUEEN",
     "title": "",
-    "footer": "OF CUPS",
+    "titleZh": "圣杯王后",
+    "footer": "QUEEN OF CUPS",
+    "footerZh": "圣杯",
     "token": "cups",
     "extraRays": true,
-    "quote": "在一起就是爱情、死亡、说话、睡觉。",
+    "quote": "与你年轻时的面貌相比，我更爱你现在备受摧残的面容。",
     "author": "杜拉斯",
     "lines": [
-      "在一起就是爱情、",
-      "死亡、说话、睡觉。"
+      "与你年轻时的面貌相比，",
+      "我更爱你现在备",
+      "受摧残的面容。"
     ],
     "tokenSize": [
-      37.692704510243175,
-      65.99439390359983
+      29.7573982975604,
+      52.10083729231565
     ]
   },
   {
     "index": 49,
     "heading": "KING",
     "title": "",
-    "footer": "OF CUPS",
+    "titleZh": "圣杯国王",
+    "footer": "KING OF CUPS",
+    "footerZh": "圣杯",
     "token": "cups",
     "extraRays": true,
-    "quote": "我们的幻想常以为在阴暗的深处有现实的东西。",
+    "quote": "世间比海洋更广袤的景象在天空，比天空更广袤的景象在人的心灵。",
     "author": "雨果",
     "lines": [
-      "我们的幻想常以为在阴",
-      "暗的深处有现实的东西。"
+      "世间比海洋更广袤的景",
+      "象在天空，比天空更广",
+      "袤的景象在人的心灵。"
     ],
     "tokenSize": [
-      37.692704510243175,
-      65.99439390359983
+      29.7573982975604,
+      52.10083729231565
     ]
   },
   {
     "index": 50,
     "heading": "ACE",
     "title": "",
-    "footer": "OF SWORDS",
+    "titleZh": "宝剑一",
+    "footer": "ACE OF SWORDS",
+    "footerZh": "宝剑",
     "token": "swords",
     "extraRays": true,
     "quote": "我思故我在。",
@@ -905,15 +1021,17 @@
       "我思故我在。"
     ],
     "tokenSize": [
-      25.403225806451612,
-      70
+      20.322580645161292,
+      56
     ]
   },
   {
     "index": 51,
     "heading": "TWO",
     "title": "",
-    "footer": "OF SWORDS",
+    "titleZh": "宝剑二",
+    "footer": "TWO OF SWORDS",
+    "footerZh": "宝剑",
     "token": "swords",
     "extraRays": true,
     "quote": "焦虑是自由的眩晕。",
@@ -922,15 +1040,17 @@
       "焦虑是自由的眩晕。"
     ],
     "tokenSize": [
-      25.403225806451612,
-      70
+      20.322580645161292,
+      56
     ]
   },
   {
     "index": 52,
     "heading": "THREE",
     "title": "",
-    "footer": "OF SWORDS",
+    "titleZh": "宝剑三",
+    "footer": "THREE OF SWORDS",
+    "footerZh": "宝剑",
     "token": "swords",
     "extraRays": true,
     "quote": "不要问我为什么满怀惆怅，常常在欢乐中郁郁寡欢。",
@@ -940,15 +1060,17 @@
       "常常在欢乐中郁郁寡欢。"
     ],
     "tokenSize": [
-      25.403225806451612,
-      70
+      20.322580645161292,
+      56
     ]
   },
   {
     "index": 53,
     "heading": "FOUR",
     "title": "",
-    "footer": "OF SWORDS",
+    "titleZh": "宝剑四",
+    "footer": "FOUR OF SWORDS",
+    "footerZh": "宝剑",
     "token": "swords",
     "extraRays": true,
     "quote": "于是我们奋力向前划，逆流而上的小舟，不停地倒退，进入过去。",
@@ -959,15 +1081,17 @@
       "不停地倒退，进入过去。"
     ],
     "tokenSize": [
-      25.403225806451612,
-      70
+      20.322580645161292,
+      56
     ]
   },
   {
     "index": 54,
     "heading": "FIVE",
     "title": "",
-    "footer": "OF SWORDS",
+    "titleZh": "宝剑五",
+    "footer": "FIVE OF SWORDS",
+    "footerZh": "宝剑",
     "token": "swords",
     "extraRays": true,
     "quote": "我控诉！",
@@ -976,15 +1100,17 @@
       "我控诉！"
     ],
     "tokenSize": [
-      25.403225806451612,
-      70
+      20.322580645161292,
+      56
     ]
   },
   {
     "index": 55,
     "heading": "SIX",
     "title": "",
-    "footer": "OF SWORDS",
+    "titleZh": "宝剑六",
+    "footer": "SIX OF SWORDS",
+    "footerZh": "宝剑",
     "token": "swords",
     "extraRays": true,
     "quote": "也许有一天，回忆这些苦难也会是一种快乐。",
@@ -994,50 +1120,59 @@
       "苦难也会是一种快乐。"
     ],
     "tokenSize": [
-      25.403225806451612,
-      70
+      20.322580645161292,
+      56
     ]
   },
   {
     "index": 56,
     "heading": "SEVEN",
     "title": "",
-    "footer": "OF SWORDS",
+    "titleZh": "宝剑七",
+    "footer": "SEVEN OF SWORDS",
+    "footerZh": "宝剑",
     "token": "swords",
     "extraRays": true,
-    "quote": "目的可以证明手段的正当性。",
+    "quote": "君主必须是一只狐狸以便认识陷阱，同时又必须是一头狮子以便使豺狼惊骇。",
     "author": "马基雅维利",
     "lines": [
-      "目的可以证明手段的正当性。"
+      "君主必须是一只狐狸以便",
+      "认识陷阱，同时又必须是",
+      "一头狮子以便使豺狼惊骇。"
     ],
     "tokenSize": [
-      25.403225806451612,
-      70
+      20.322580645161292,
+      56
     ]
   },
   {
     "index": 57,
     "heading": "EIGHT",
     "title": "",
-    "footer": "OF SWORDS",
+    "titleZh": "宝剑八",
+    "footer": "EIGHT OF SWORDS",
+    "footerZh": "宝剑",
     "token": "swords",
     "extraRays": true,
     "quote": "我并不想囊括整个宇宙……我只要结交一些可爱的朋友就够了。",
     "author": "卢梭",
     "lines": [
-      "我并不想囊括整个宇宙……我只",
-      "要结交一些可爱的朋友就够了。"
+      "我并不想囊括整个宇宙……",
+      "我只要结交一些可",
+      "爱的朋友就够了。"
     ],
     "tokenSize": [
-      25.403225806451612,
-      70
+      20.322580645161292,
+      56
     ]
   },
   {
     "index": 58,
     "heading": "NINE",
     "title": "",
-    "footer": "OF SWORDS",
+    "titleZh": "宝剑九",
+    "footer": "NINE OF SWORDS",
+    "footerZh": "宝剑",
     "token": "swords",
     "extraRays": true,
     "quote": "人在无端微笑时，不是百无聊赖，就是痛苦难当。",
@@ -1047,52 +1182,59 @@
       "无聊赖，就是痛苦难当。"
     ],
     "tokenSize": [
-      25.403225806451612,
-      70
+      20.322580645161292,
+      56
     ]
   },
   {
     "index": 59,
     "heading": "TEN",
     "title": "",
-    "footer": "OF SWORDS",
+    "titleZh": "宝剑十",
+    "footer": "TEN OF SWORDS",
+    "footerZh": "宝剑",
     "token": "swords",
     "extraRays": true,
     "quote": "最寂静的言语最能激起风暴。以鸽足轻轻到来的思想驾驭着世界。",
     "author": "尼采",
     "lines": [
-      "最寂静的言语最能激",
-      "起风暴。以鸽足轻轻到",
-      "来的思想驾驭着世界。"
+      "最寂静的言语最能激起风暴。",
+      "以鸽足轻轻到来的",
+      "思想驾驭着世界。"
     ],
     "tokenSize": [
-      25.403225806451612,
-      70
+      20.322580645161292,
+      56
     ]
   },
   {
     "index": 60,
     "heading": "PAGE",
     "title": "",
-    "footer": "OF SWORDS",
+    "titleZh": "宝剑侍从",
+    "footer": "PAGE OF SWORDS",
+    "footerZh": "宝剑",
     "token": "swords",
     "extraRays": true,
     "quote": "去生活，去犯错，去堕落，去胜利，去用生命重新创造生命。",
     "author": "詹姆斯·乔伊斯",
     "lines": [
-      "去生活，去犯错，去堕落，",
-      "去胜利，去用生命重新创造生命。"
+      "去生活，去犯错，",
+      "去堕落，去胜利，",
+      "去用生命重新创造生命。"
     ],
     "tokenSize": [
-      25.403225806451612,
-      70
+      20.322580645161292,
+      56
     ]
   },
   {
     "index": 61,
     "heading": "KNIGHT",
     "title": "",
-    "footer": "OF SWORDS",
+    "titleZh": "宝剑骑士",
+    "footer": "KNIGHT OF SWORDS",
+    "footerZh": "宝剑",
     "token": "swords",
     "extraRays": true,
     "quote": "绿啊，我多么爱你这绿色。船在海上，马在山中。",
@@ -1102,15 +1244,17 @@
       "船在海上，马在山中。"
     ],
     "tokenSize": [
-      25.403225806451612,
-      70
+      20.322580645161292,
+      56
     ]
   },
   {
     "index": 62,
     "heading": "QUEEN",
     "title": "",
-    "footer": "OF SWORDS",
+    "titleZh": "宝剑王后",
+    "footer": "QUEEN OF SWORDS",
+    "footerZh": "宝剑",
     "token": "swords",
     "extraRays": true,
     "quote": "她放弃了世界的同时，却想征服一个世界。",
@@ -1120,49 +1264,58 @@
       "却想征服一个世界。"
     ],
     "tokenSize": [
-      25.403225806451612,
-      70
+      20.322580645161292,
+      56
     ]
   },
   {
     "index": 63,
     "heading": "KING",
     "title": "",
-    "footer": "OF SWORDS",
+    "titleZh": "宝剑国王",
+    "footer": "KING OF SWORDS",
+    "footerZh": "宝剑",
     "token": "swords",
     "extraRays": true,
     "quote": "要有勇气运用你自己的理性。",
     "author": "康德",
     "lines": [
-      "要有勇气运用你自己的理性。"
+      "要有勇气运用",
+      "你自己的理性。"
     ],
     "tokenSize": [
-      25.403225806451612,
-      70
+      20.322580645161292,
+      56
     ]
   },
   {
     "index": 64,
     "heading": "ACE",
     "title": "",
-    "footer": "OF PENTACLES",
+    "titleZh": "星币一",
+    "footer": "ACE OF PENTACLES",
+    "footerZh": "星币",
     "token": "pentacles",
     "extraRays": true,
-    "quote": "四方食事，不过一碗人间烟火。",
+    "quote": "果园一片白。听不到一点声音。葡萄睡在铺着白雪的窖里。",
     "author": "汪曾祺",
     "lines": [
-      "四方食事，不过一碗人间烟火。"
+      "果园一片白。",
+      "听不到一点声音。",
+      "葡萄睡在铺着白雪的窖里。"
     ],
     "tokenSize": [
-      54.65750066090047,
-      52.80679522091512
+      43.15065841650037,
+      41.68957517440668
     ]
   },
   {
     "index": 65,
     "heading": "TWO",
     "title": "",
-    "footer": "OF PENTACLES",
+    "titleZh": "星币二",
+    "footer": "TWO OF PENTACLES",
+    "footerZh": "星币",
     "token": "pentacles",
     "extraRays": true,
     "quote": "并非全因为澡洗得干净，花开得好，或者菜合你口味，主要因为你心上没有挂碍。",
@@ -1173,15 +1326,17 @@
       "主要因为你心上没有挂碍。"
     ],
     "tokenSize": [
-      54.65750066090047,
-      52.80679522091512
+      43.15065841650037,
+      41.68957517440668
     ]
   },
   {
     "index": 66,
     "heading": "THREE",
     "title": "",
-    "footer": "OF PENTACLES",
+    "titleZh": "星币三",
+    "footer": "THREE OF PENTACLES",
+    "footerZh": "星币",
     "token": "pentacles",
     "extraRays": true,
     "quote": "字纸篓子是我的密友。",
@@ -1190,70 +1345,79 @@
       "字纸篓子是我的密友。"
     ],
     "tokenSize": [
-      54.65750066090047,
-      52.80679522091512
+      43.15065841650037,
+      41.68957517440668
     ]
   },
   {
     "index": 67,
     "heading": "FOUR",
     "title": "",
-    "footer": "OF PENTACLES",
+    "titleZh": "星币四",
+    "footer": "FOUR OF PENTACLES",
+    "footerZh": "星币",
     "token": "pentacles",
     "extraRays": true,
     "quote": "大概正因为这样健忘，所以才能够在痛苦中生活下去罢。",
     "author": "巴金",
     "lines": [
-      "大概正因为这样健忘，所以",
-      "才能够在痛苦中生活下去罢。"
+      "大概正因为这样健忘，",
+      "所以才能够在痛",
+      "苦中生活下去罢。"
     ],
     "tokenSize": [
-      54.65750066090047,
-      52.80679522091512
+      43.15065841650037,
+      41.68957517440668
     ]
   },
   {
     "index": 68,
     "heading": "FIVE",
     "title": "",
-    "footer": "OF PENTACLES",
+    "titleZh": "星币五",
+    "footer": "FIVE OF PENTACLES",
+    "footerZh": "星币",
     "token": "pentacles",
     "extraRays": true,
     "quote": "希望是长着羽毛的东西，栖息在灵魂里。",
     "author": "艾米莉·狄金森",
     "lines": [
-      "希望是长着羽毛的东",
-      "西，栖息在灵魂里。"
+      "希望是长着羽毛的东西，",
+      "栖息在灵魂里。"
     ],
     "tokenSize": [
-      54.65750066090047,
-      52.80679522091512
+      43.15065841650037,
+      41.68957517440668
     ]
   },
   {
     "index": 69,
     "heading": "SIX",
     "title": "",
-    "footer": "OF PENTACLES",
+    "titleZh": "星币六",
+    "footer": "SIX OF PENTACLES",
+    "footerZh": "星币",
     "token": "pentacles",
     "extraRays": true,
-    "quote": "慷慨不是把我比你更需要的东西给你，而是把我比你更需要的东西也给你。",
+    "quote": "慷慨不是你把我比你更需要的东西给我，而是你把你比我更需要的东西也给了我。",
     "author": "纪伯伦",
     "lines": [
-      "慷慨不是把我比你更需要",
-      "的东西给你，而是把我比",
-      "你更需要的东西也给你。"
+      "慷慨不是你把我比你更需要",
+      "的东西给我，而是你把你比",
+      "我更需要的东西也给了我。"
     ],
     "tokenSize": [
-      54.65750066090047,
-      52.80679522091512
+      43.15065841650037,
+      41.68957517440668
     ]
   },
   {
     "index": 70,
     "heading": "SEVEN",
     "title": "",
-    "footer": "OF PENTACLES",
+    "titleZh": "星币七",
+    "footer": "SEVEN OF PENTACLES",
+    "footerZh": "星币",
     "token": "pentacles",
     "extraRays": true,
     "quote": "珀伽索斯行走的时候，比奔驰的时候多。",
@@ -1263,49 +1427,57 @@
       "比奔驰的时候多。"
     ],
     "tokenSize": [
-      54.65750066090047,
-      52.80679522091512
+      43.15065841650037,
+      41.68957517440668
     ]
   },
   {
     "index": 71,
     "heading": "EIGHT",
     "title": "",
-    "footer": "OF PENTACLES",
+    "titleZh": "星币八",
+    "footer": "EIGHT OF PENTACLES",
+    "footerZh": "星币",
     "token": "pentacles",
     "extraRays": true,
     "quote": "门把其余的世界都关在外面。",
     "author": "斯蒂芬·金",
     "lines": [
-      "门把其余的世界都关在外面。"
+      "门把其余的世",
+      "界都关在外面。"
     ],
     "tokenSize": [
-      54.65750066090047,
-      52.80679522091512
+      43.15065841650037,
+      41.68957517440668
     ]
   },
   {
     "index": 72,
     "heading": "NINE",
     "title": "",
-    "footer": "OF PENTACLES",
+    "titleZh": "星币九",
+    "footer": "NINE OF PENTACLES",
+    "footerZh": "星币",
     "token": "pentacles",
     "extraRays": true,
     "quote": "蜡烛在桌上燃烧，蜡烛在燃烧。",
     "author": "帕斯捷尔纳克",
     "lines": [
-      "蜡烛在桌上燃烧，蜡烛在燃烧。"
+      "蜡烛在桌上燃烧，",
+      "蜡烛在燃烧。"
     ],
     "tokenSize": [
-      54.65750066090047,
-      52.80679522091512
+      43.15065841650037,
+      41.68957517440668
     ]
   },
   {
     "index": 73,
     "heading": "TEN",
     "title": "",
-    "footer": "OF PENTACLES",
+    "titleZh": "星币十",
+    "footer": "TEN OF PENTACLES",
+    "footerZh": "星币",
     "token": "pentacles",
     "extraRays": true,
     "quote": "看外边，黑暗怎样焊住灵魂的银河。快乘上你的火焰马车离开这国度。",
@@ -1316,15 +1488,17 @@
       "的火焰马车离开这国度。"
     ],
     "tokenSize": [
-      54.65750066090047,
-      52.80679522091512
+      43.15065841650037,
+      41.68957517440668
     ]
   },
   {
     "index": 74,
     "heading": "PAGE",
     "title": "",
-    "footer": "OF PENTACLES",
+    "titleZh": "星币侍从",
+    "footer": "PAGE OF PENTACLES",
+    "footerZh": "星币",
     "token": "pentacles",
     "extraRays": true,
     "quote": "只要想起一生中后悔的事／梅花便落了下来。",
@@ -1334,33 +1508,38 @@
       "事／梅花便落了下来。"
     ],
     "tokenSize": [
-      54.65750066090047,
-      52.80679522091512
+      43.15065841650037,
+      41.68957517440668
     ]
   },
   {
     "index": 75,
     "heading": "KNIGHT",
     "title": "",
-    "footer": "OF PENTACLES",
+    "titleZh": "星币骑士",
+    "footer": "KNIGHT OF PENTACLES",
+    "footerZh": "星币",
     "token": "pentacles",
     "extraRays": true,
     "quote": "没有音乐的埋头苦干，就像是一场疲惫辛劳又没有尽头的旅途。",
     "author": "洛夫克拉夫特",
     "lines": [
-      "没有音乐的埋头苦干，就像是一",
-      "场疲惫辛劳又没有尽头的旅途。"
+      "没有音乐的埋头苦干，",
+      "就像是一场疲惫辛劳",
+      "又没有尽头的旅途。"
     ],
     "tokenSize": [
-      54.65750066090047,
-      52.80679522091512
+      43.15065841650037,
+      41.68957517440668
     ]
   },
   {
     "index": 76,
     "heading": "QUEEN",
     "title": "",
-    "footer": "OF PENTACLES",
+    "titleZh": "星币王后",
+    "footer": "QUEEN OF PENTACLES",
+    "footerZh": "星币",
     "token": "pentacles",
     "extraRays": true,
     "quote": "明天又是新的一天。",
@@ -1369,37 +1548,38 @@
       "明天又是新的一天。"
     ],
     "tokenSize": [
-      54.65750066090047,
-      52.80679522091512
+      43.15065841650037,
+      41.68957517440668
     ]
   },
   {
     "index": 77,
     "heading": "KING",
     "title": "",
-    "footer": "OF PENTACLES",
+    "titleZh": "星币国王",
+    "footer": "KING OF PENTACLES",
+    "footerZh": "星币",
     "token": "pentacles",
     "extraRays": true,
-    "quote": "金钱是好的仆人，坏的主人。",
+    "quote": "一个人心中没有爱情的时候可以满足于虚荣。",
     "author": "小仲马",
     "lines": [
-      "金钱是好的仆人，坏的主人。"
+      "一个人心中没有爱情的",
+      "时候可以满足于虚荣。"
     ],
     "tokenSize": [
-      54.65750066090047,
-      52.80679522091512
+      43.15065841650037,
+      41.68957517440668
     ]
   },
   {
     "index": "back",
     "source": "back-source.png",
     "crop": [
-      264,
-      162,
-      1490,
-      2373
-    ],
-    "background": "#080e17",
-    "ink": "#a7c4d6"
+      160,
+      96,
+      922,
+      1463
+    ]
   }
 ]
