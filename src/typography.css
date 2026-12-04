@@ -1,0 +1,37 @@
+@font-face{font-family:"Qingke Yuwei";src:url('./assets/fonts/qingke-yuwei.woff2') format('woff2');font-style:normal;font-weight:400 700;font-display:swap}
+@font-face{font-family:"Brunella Script";src:url('./assets/fonts/brunella-script.woff2') format('woff2');font-style:normal;font-weight:400;font-display:swap}
+@font-face{font-family:"Libre Baskerville";src:url('./assets/fonts/libre-baskerville.ttf') format('truetype');font-style:normal;font-weight:400 700;font-display:swap}
+:root{--font-text:"Qingke Yuwei","Songti SC","SimSun",serif;--font-brand:"Brunella Script",cursive;font-family:var(--font-text)}
+/* Cover older component shorthand declarations, including modal/scene text. */
+.observatory,.observatory *{font-family:var(--font-text)}
+.observatory{overflow-x:clip}
+.top{height:auto;min-height:152px;padding-top:24px;padding-bottom:24px;gap:24px}
+.brand{display:flex;flex-direction:column;align-items:flex-start;gap:5px;letter-spacing:0;min-width:0}
+.brand .brand-title{font-family:var(--font-brand);font-size:64px;font-weight:400;line-height:1.15;white-space:nowrap;letter-spacing:0;color:var(--ink)}
+.brand .brand-subtitle{font-size:18px;line-height:1.6;letter-spacing:.05em}
+.header-actions{flex-shrink:0;align-self:flex-end;padding-bottom:6px}
+.header-actions .text-button{font-size:15px}
+.introduction .intro-lead{font-size:30px;line-height:1.7;letter-spacing:.025em;margin:18px 0}
+.introduction .lede{font-size:17px;line-height:2.05;max-width:470px;text-wrap:pretty}
+.landing{grid-template-rows:minmax(400px,auto) auto}
+.hero-card,.hero-center{border-radius:3px;background:#080e17;border-color:#9bb4c4}
+.story-head img{height:auto;aspect-ratio:5/8;object-fit:contain}
+.drawn img{background:#080e17}
+.landing .console .draw-title{font-family:var(--font-text)}
+.observatory .printed-card{padding:0;border:0;background:#080e17;overflow:hidden}
+.observatory .printed-card:after{display:none}
+.printed-card img{display:block;width:100%;height:100%;object-fit:contain;animation:print-ink .6s 1s both}
+.printed-spread.single .printed-card{padding:0}
+@media(max-width:900px){.brand .brand-title{font-size:54px}.introduction .intro-lead{font-size:27px}.introduction .lede{font-size:16px}}
+@media(max-width:600px){
+ .top{min-height:126px;padding-top:calc(24px + env(safe-area-inset-top));padding-bottom:18px;gap:8px;align-items:flex-start;flex-wrap:wrap}
+ .brand .brand-title{font-size:clamp(37px,9.8vw,54px)}
+ .brand .brand-subtitle{font-size:15px;letter-spacing:.02em}
+ .header-actions{margin-left:auto;gap:14px;padding-bottom:0;align-self:flex-end}
+ .header-actions .text-button{font-size:13px;min-height:36px}
+ .landing{padding-top:20px}
+ .introduction .intro-lead{font-size:23px;line-height:1.65;margin:12px 0}
+ .introduction .lede{font-size:15px;line-height:1.9;max-width:none}
+ .landing .writer-table{height:264px;margin:14px 0 20px}
+ .hero-card,.hero-center{border-radius:3px}
+}

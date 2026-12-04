@@ -31,7 +31,7 @@ const emit = defineEmits(['update:count', 'update:reverse']);
 .mode-paper{position:absolute;inset:0;z-index:-1;border-radius:3px 14px 3px 3px;background:#f7fafbc9;opacity:0;transform:translateY(3px);transition:opacity var(--setting-time) ease,transform var(--setting-time) var(--setting-ease)}
 .reading-mode input:checked~.mode-paper{opacity:1;transform:translateY(0)}
 .reading-mode input:focus-visible~.mode-paper{opacity:1;outline:2px solid #356b82;outline-offset:3px}
-.mode-copy{display:flex;flex-direction:column;gap:7px;min-width:0}.mode-copy b{font:20px/1.2 'Songti SC','SimSun',serif;letter-spacing:.12em;font-weight:400}
+.mode-copy{display:flex;flex-direction:column;gap:7px;min-width:0}.mode-copy b{font:20px/1.2 var(--font-text);letter-spacing:.12em;font-weight:400}
 .mode-symbol{position:relative;display:block;width:42px;height:43px;flex:0 0 42px;color:#7897a7;transition:color var(--setting-time) ease}
 .mode-symbol i{position:absolute;width:23px;height:35px;left:9px;top:4px;border:1px solid currentColor;border-radius:8px 8px 1px 1px;background:#e7eff3;transform-origin:50% 90%;transition:transform var(--setting-time) var(--setting-ease),background var(--setting-time) ease}
 .mode-symbol i:after{content:'';position:absolute;left:5px;right:5px;top:15px;height:1px;background:currentColor;opacity:.5}
@@ -41,7 +41,7 @@ const emit = defineEmits(['update:count', 'update:reverse']);
 .reverse-setting{position:relative;display:inline-flex;cursor:pointer;margin-top:12px;min-height:44px}
 .reverse-option{display:flex;align-items:center;gap:12px;min-height:44px;padding:8px 14px;border:1px solid #acc3cf;border-radius:2px 12px 2px 2px;color:#587583;background:transparent;transition:background var(--setting-time) ease,border-color var(--setting-time) ease,color var(--setting-time) ease}
 .reverse-card{display:grid;place-items:center;width:17px;height:25px;border:1px solid currentColor;border-radius:5px 5px 1px 1px;font:17px/1 serif;transform:rotate(0);transition:transform 350ms var(--setting-ease)}
-.reverse-card i{font-style:normal}.reverse-option>span:nth-child(2){font:14px 'Songti SC','SimSun',serif;letter-spacing:.06em}
+.reverse-card i{font-style:normal}.reverse-option>span:nth-child(2){font:14px var(--font-text);letter-spacing:.06em}
 .reverse-check{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;opacity:.22}
 .reverse-check path{stroke-dasharray:18;stroke-dashoffset:18;transition:stroke-dashoffset 200ms ease}
 .reverse-setting input:checked+.reverse-option{background:#f7fafbc9;border-color:#789eaf;color:#244757}

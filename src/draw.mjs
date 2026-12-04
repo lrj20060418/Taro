@@ -10,3 +10,8 @@ export function drawCards(count, reversed=true) {
  return Array.from({length:count},()=>({index:deck.splice(randomInt(deck.length),1)[0],reversed:reversed && randomInt(2)===1}));
 }
 
+export function shuffledDeck(reversed=true) {
+ const deck=writerDeck.map(c=>({index:c.index,reversed:reversed&&randomInt(2)===1}));
+ for(let i=deck.length-1;i>0;i--){const j=randomInt(i+1);[deck[i],deck[j]]=[deck[j],deck[i]];}
+ return deck;
+}

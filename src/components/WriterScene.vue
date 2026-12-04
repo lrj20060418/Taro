@@ -1,7 +1,8 @@
 <script setup>
 import {onMounted,onUnmounted,ref} from 'vue';
 import * as THREE from 'three';
-import {getCard,cardSvg,svgUrl} from '../writers.mjs';
+import {getCard} from '../writers.mjs';
+import {cardArtUrl,cardBackUrl} from '../card-art.mjs';
 const props=defineProps({selection:{type:Array,default:()=>[]},tilt:{type:Object,default:()=>({x:0,y:0})}}),emit=defineEmits(['complete']),host=ref(null),caption=ref('风起，书页向你而来');
 const printing=ref(false);
 const mobile=matchMedia('(pointer: coarse)').matches||innerWidth<700;
@@ -22,7 +23,7 @@ onMounted(()=>{
  for(let i=0;i<10000;i++){ctx.fillStyle=`rgba(35,65,85,${Math.abs(Math.sin(i*127.1))*.07})`;ctx.fillRect(i*73%256,i*137%384,1,1)}
  ctx.strokeStyle='#7895a4';ctx.strokeRect(15,15,226,354);ctx.textAlign='center';ctx.fillStyle='#38596e';ctx.font='24px serif';ctx.fillText('作 家 塔 罗',128,172);ctx.font='14px serif';ctx.fillText('一 页 · 一 遇',128,210);
  for(let j=0;j<5;j++){ctx.fillStyle='#a5b8c1';ctx.fillRect(62,258+j*12,132-j%3*18,1)}texture=new THREE.CanvasTexture(paper);texture.colorSpace=THREE.SRGBColorSpace;
- const image=new Image();image.onload=()=>{if(disposed)return;ctx.clearRect(0,0,256,384);ctx.fillStyle='#edf4f7';ctx.fillRect(0,0,256,384);ctx.globalAlpha=.72;ctx.drawImage(image,0,0,256,384);ctx.globalAlpha=1;texture.needsUpdate=true};image.src=svgUrl(cardSvg(0,true));
+ const image=new Image();image.onload=()=>{if(disposed)return;ctx.clearRect(0,0,256,384);ctx.drawImage(image,0,0,256,384);texture.needsUpdate=true};image.src=cardBackUrl;
  const total=mobile?18:32;
  const pages=Array.from({length:total},(_,i)=>{
  const m=new THREE.ShaderMaterial({uniforms:{map:{value:texture},time:{value:0},bend:{value:0},alpha:{value:0},seed:{value:i*1.7}},
@@ -52,12 +53,12 @@ onMounted(()=>{
  }catch{release();finish()}
 });
 </script>
-<template><div class="page-storm" :style="{'--count':selection.length}"><div v-if="printing" class="printed-spread" :class="{single:selection.length===1}"><article v-for="(c,j) in selection" :key="c.index" class="printed-card" :style="{'--j':j,'--count':selection.length}" :class="{reversed:c.reversed}"><span class="printed-number">{{getCard(c.index).num}} · {{getCard(c.index).title}}</span><h2>{{getCard(c.index).author}}</h2><blockquote>“{{getCard(c.index).quote}}”</blockquote><small>{{getCard(c.index).keywords}}</small></article></div><div ref="host" class="storm-canvas" aria-hidden="true"/><div v-if="printing" class="ink-composition" aria-hidden="true"><div class="ink-wash"/><div class="seed-frame"/></div><div class="ink-letters" aria-hidden="true"><span v-for="(letter,i) in '风月山海时间星辰文字相遇'" :key="i" :style="{'--i':i}">{{letter}}</span></div><p role="status">{{caption}}</p></div></template>
+<template><div class="page-storm" :style="{'--count':selection.length}"><div v-if="printing" class="printed-spread" :class="{single:selection.length===1}"><article v-for="(c,j) in selection" :key="c.index" class="printed-card" :style="{'--j':j,'--count':selection.length}" :class="{reversed:c.reversed}"><img :src="cardArtUrl(c.index)" :alt="getCard(c.index).title" width="600" height="960"></article></div><div ref="host" class="storm-canvas" aria-hidden="true"/><div v-if="printing" class="ink-composition" aria-hidden="true"><div class="ink-wash"/><div class="seed-frame"/></div><div class="ink-letters" aria-hidden="true"><span v-for="(letter,i) in '风月山海时间星辰文字相遇'" :key="i" :style="{'--i':i}">{{letter}}</span></div><p role="status">{{caption}}</p></div></template>
 <style scoped>
 .page-storm{--gap:clamp(8px,2vw,24px);--spread-width:min(90vw,738px);--card-width:calc((var(--spread-width) - (var(--count) - 1)*var(--gap))/var(--count));position:relative;width:100%;height:100svh;z-index:1;overflow:hidden;pointer-events:none;background:#e7eff3;color:#294b60}
 .page-storm:has(.single){--spread-width:min(70vw,260px)}
 .storm-canvas{position:absolute;inset:0}.storm-canvas :deep(canvas){display:block}
-.page-storm>p{position:absolute;bottom:8%;width:100%;text-align:center;font:16px 'Songti SC',serif;letter-spacing:.18em}
+.page-storm>p{position:absolute;bottom:8%;width:100%;text-align:center;font:16px var(--font-text);letter-spacing:.18em}
 /* Restrained blue halo behind the card outline. */
 .ink-composition{position:absolute;left:50%;top:49%;width:var(--spread-width);height:calc(var(--card-width)*1.6);transform:translate(-50%,-50%)}
 .ink-wash{position:absolute;width:120%;height:120%;left:-10%;top:-10%;border-radius:50%;background:radial-gradient(ellipse at 50% 50%,#426e8580 0%,#628ca15c 28%,#91b0c238 48%,#b5cbd51a 62%,transparent 75%);animation:ink-seep 1.25s ease-out both;will-change:transform,opacity}
@@ -66,8 +67,8 @@ onMounted(()=>{
 .printed-spread{position:absolute;left:50%;top:49%;width:var(--spread-width);display:flex;gap:var(--gap);align-items:center;transform:translate(-50%,-50%);z-index:2}
 .printed-card{position:relative;flex:0 0 var(--card-width);width:var(--card-width);height:calc(var(--card-width)*1.6);min-width:0;aspect-ratio:5/8;padding:24px 16px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;background:#edf3f5;color:#244757;border:1px solid #86a5b4;box-shadow:0 5px 14px #24475708;animation:print-separate .65s .9s cubic-bezier(.22,1,.36,1) both}
 .printed-card:after{content:'';position:absolute;inset:7px;border:1px solid #a5bdc8;pointer-events:none}
-.printed-card h2{font:clamp(14px,2.3vw,25px) 'Songti SC',serif;overflow-wrap:anywhere;animation:print-ink .35s 1.25s both}
-.printed-card blockquote{margin:14px 0;font:clamp(12px,1.8vw,20px)/1.9 'Songti SC',serif;animation:print-ink .4s 1.6s both}
+.printed-card h2{font:clamp(14px,2.3vw,25px) var(--font-text);overflow-wrap:anywhere;animation:print-ink .35s 1.25s both}
+.printed-card blockquote{margin:14px 0;font:clamp(12px,1.8vw,20px)/1.9 var(--font-text);animation:print-ink .4s 1.6s both}
 .printed-number,.printed-card small{font-size:10px;line-height:1.8;animation:print-ink .35s 1.1s both}
 .printed-card small{animation-delay:1.65s}.printed-card.reversed{--turn:180deg}
 .printed-spread.single .printed-card{padding:32px 24px}.printed-spread.single h2{font-size:26px}.printed-spread.single blockquote{font-size:21px}

@@ -1,14 +1,18 @@
 import {ref,onUnmounted} from 'vue';
+import {motionIntensity} from './motion.mjs';
 export function useTilt(){
- const enabled=ref(false),requesting=ref(false),status=ref(''),tilt=ref({x:0,y:0});
- let baseline=null,last=0,timer;
+ const enabled=ref(false),requesting=ref(false),status=ref(''),tilt=ref({x:0,y:0}),motion=ref(0);
+ let baseline=null,last=0,timer,previous=null,decayTimer;
  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- function stop(){window.removeEventListener('deviceorientation',read);clearTimeout(timer);enabled.value=false;baseline=null;tilt.value={x:0,y:0};}
+ function stop(){window.removeEventListener('deviceorientation',read);clearTimeout(timer);clearTimeout(decayTimer);enabled.value=false;baseline=null;previous=null;motion.value=0;tilt.value={x:0,y:0};}
  function read(e){
  if(document.hidden||reduced.matches||!Number.isFinite(e.beta)||!Number.isFinite(e.gamma))return;
  clearTimeout(timer);status.value='';
  if(!baseline)baseline={beta:e.beta,gamma:e.gamma};
- const now=performance.now();if(now-last<33)return;last=now;
+ const now=performance.now();if(now-last<33)return;
+ motion.value=motion.value*.5+motionIntensity(previous,e,now-last)*.5;
+ previous={beta:e.beta,gamma:e.gamma};last=now;
+ clearTimeout(decayTimer);decayTimer=setTimeout(()=>{motion.value=0;previous=null;},160);
  const angle=(screen.orientation?.angle||0)*Math.PI/180;
  const dx=e.gamma-baseline.gamma,dy=e.beta-baseline.beta;
  const x=Math.max(-1,Math.min(1,(dx*Math.cos(angle)+dy*Math.sin(angle))/25));
@@ -30,11 +34,11 @@ export function useTilt(){
  }catch{status.value='无法开启倾斜感应，请检查浏览器权限';}
  finally{requesting.value=false;}
  }
- function suspend(){baseline=null;tilt.value={x:0,y:0};}
+ function suspend(){baseline=null;previous=null;motion.value=0;clearTimeout(decayTimer);tilt.value={x:0,y:0};}
  function preference(){if(reduced.matches)stop();}
  document.addEventListener('visibilitychange',suspend);
  window.addEventListener('orientationchange',suspend);
  reduced.addEventListener('change',preference);
  onUnmounted(()=>{stop();document.removeEventListener('visibilitychange',suspend);window.removeEventListener('orientationchange',suspend);reduced.removeEventListener('change',preference);});
- return {enabled,requesting,status,tilt,toggle};
+ return {enabled,requesting,status,tilt,motion,toggle};
 }
