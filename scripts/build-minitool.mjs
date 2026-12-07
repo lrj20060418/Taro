@@ -46,7 +46,7 @@ const html=`<!DOCTYPE html>
 <meta name="color-scheme" content="light">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#eef3fb">
-<title>作家塔罗</title>
+<title>「共时文学」塔罗</title>
 <style>*,*::before,*::after{box-sizing:border-box}html,body{height:100%}body{margin:0;-webkit-tap-highlight-color:transparent}</style>
 <link rel="stylesheet" href="./style.css">
 </head>

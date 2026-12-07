@@ -7,11 +7,10 @@ const emit = defineEmits(['update:count']);
   <div class="draw-settings">
     <fieldset class="reading-modes" :class="{ 'is-three': count === 3 }">
       <legend class="visually-hidden">选择牌阵</legend>
-      <label v-for="n in [1, 3]" :key="n" class="reading-mode">
-        <input type="radio" name="reading-mode" :value="n" :checked="count === n" @change="emit('update:count', n)">
+      <label v-for="n in [1, 3]" :key="n" class="reading-mode" :aria-label="n === 1 ? '单张' : '三张'">
+        <input type="radio" name="reading-mode" :value="n" :checked="count === n" @change="emit('update:count', n)" :aria-label="n === 1 ? '单张' : '三张'">
         <span class="mode-paper" aria-hidden="true" />
         <span class="mode-symbol" :class="{ 'mode-symbol--three': n === 3 }" aria-hidden="true"><i v-for="i in n" :key="i" /></span>
-        <span class="mode-copy"><b>{{ n === 1 ? '单张' : '三张' }}</b></span>
       </label>
     </fieldset>
   </div>

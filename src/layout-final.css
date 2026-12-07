@@ -113,3 +113,156 @@ body .observatory p,body .observatory h1,body .observatory h2,body .observatory 
 /* 弹层也使用同一张纸纹，避免浅蓝面板与整页纸背景脱节 */
 body .observatory .modal{background:#f4f2ec url('./assets/paper-bg.webp') center/cover;border-color:#c9c8c1}
 body .observatory .modal .library-search{background:rgba(255,255,255,.72)}
+
+/* 首屏介绍文字更轻，给大标题和牌阵留出呼吸 */
+@media(max-width:600px){
+ body .observatory .introduction .lede{font-size:12px;line-height:1.65;letter-spacing:0}
+}
+
+/* 结果页牌阵撑满可用宽度；避免短文案时三张牌缩成很小的图标 */
+body .observatory .results .spread{width:100%}
+body .observatory .results .spread .drawn{flex:1 1 0}
+
+/* 首屏：新标题、拉丁副句与更松的选牌区 */
+body .observatory .introduction .intro-lead{font-weight:700;letter-spacing:.06em}
+body .observatory .introduction .lede-latin{font-family:"Libre Baskerville",Georgia,serif;font-style:italic;letter-spacing:.025em;color:var(--ink)}
+@media(max-width:600px){
+ body .observatory .landing .console{margin-top:24px}
+ body .observatory .introduction .intro-lead{line-height:1.25}
+}
+@media(max-width:360px){
+ body .observatory .introduction .intro-lead{font-size:24px}
+}
+
+/* 结果牌面信息居中 */
+body .observatory .results .spread .drawn,
+body .observatory .results .spread .drawn .position{text-align:center}
+body .observatory .results .spread .drawn .detail-link{margin-left:auto;margin-right:auto}
+
+/* 牌册关闭按钮：靠右上角、带轻底，避免看起来悬空 */
+body .observatory .library-modal>.close{top:14px;right:10px;display:flex;align-items:center;justify-content:center;width:44px;height:44px;min-height:44px;padding:0;border-radius:50%;background:rgba(255,255,255,.55);font-size:22px;line-height:1;z-index:5}
+
+/* 首屏版头下移、标题放大、选牌区收窄 */
+@media(max-width:600px){
+ body:not(.is-minitool) .observatory .top{height:72px;min-height:72px;padding-top:10px}
+ body.is-minitool .observatory .top{padding-top:calc(env(safe-area-inset-top,0px) + 56px)}
+}
+body .observatory .introduction .intro-lead{font-size:calc(var(--t-h1) * 1.3)}
+body .observatory .draw-settings .reading-modes{max-width:220px;margin-left:auto;margin-right:auto}
+body .observatory .draw-settings .reading-mode{justify-content:center;gap:0;padding-left:10px;padding-right:10px}
+body .observatory .landing .console>.primary{width:calc(100% - 32px);max-width:300px;margin-left:auto;margin-right:auto}
+body .observatory .console .draw-seal{animation:tarot-star-spin 20s linear infinite;transform-origin:50% 50%}
+@keyframes tarot-star-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){body .observatory .console .draw-seal{animation:none}}
+
+/* 选牌牌堆：一页横向滑动，去掉底部阴影/底色 */
+body .draw-experience .fan-window{box-shadow:none;background:transparent}
+body .draw-experience .card-fan{background:transparent}
+
+/* 结果分享按钮：沿用首屏深蓝 tab 的圆角和硬阴影，尺寸保持 140×52 */
+body .observatory .save-button{width:140px;min-width:140px;height:52px;min-height:52px;padding:8px 14px;border-radius:4px 34px 4px 4px;box-shadow:5px 5px 0 #acc7d5;justify-content:center}
+body .observatory .save-button:active{transform:translate(3px,3px);box-shadow:2px 2px 0 #acc7d5}
+
+/* 版头：只留英文品牌名，导航垂直居中靠右 */
+body .observatory .top{align-items:center}
+body .observatory .header-actions{align-self:center;align-items:center}
+body .observatory .header-actions .text-button{align-items:center;padding:8px 0}
+
+/* 标题再放大 1.3 倍（相对上一版） */
+body .observatory .introduction .intro-lead{font-size:calc(var(--t-h1) * 1.69);line-height:1.18}
+
+/* 选牌 tab 继续收窄，但图标保持原尺寸 */
+body .observatory .draw-settings .reading-modes{max-width:84px;gap:0}
+body .observatory .draw-settings .reading-mode{min-height:60px;padding:8px 0;justify-content:center;gap:0}
+
+body .observatory .draw-settings .mode-symbol{flex:0 0 42px;width:42px;min-width:42px;height:43px}
+body .observatory .draw-settings .reading-modes:after{width:50%;transform:none}
+body .observatory .draw-settings .reading-modes.is-three:after{transform:translateX(100%)}
+
+/* 版头导航贴右；网页端去掉为容器预留的右侧空白 */
+body:not(.is-minitool) .observatory .top{padding-right:0}
+body .observatory .header-actions{margin-left:auto;justify-content:flex-end}
+
+/* tab 宽度为上一版的 1.4 倍 */
+body .observatory .draw-settings .reading-modes{max-width:118px;gap:0}
+
+/* 深蓝按钮去掉蓝色硬阴影 */
+body .observatory .landing .console>.primary{box-shadow:none}
+body .observatory .landing .console>.primary:active{box-shadow:none}
+body .observatory .landing .console>.primary:before{display:none}
+body .observatory .save-button,
+body .observatory .save-button:active{box-shadow:none}
+
+/* 结果页位置标题：深蓝底 + 右上角橙色旋转小星 */
+body .observatory .results .spread .drawn .position{position:relative;display:flex;align-items:center;justify-content:center;gap:3px;min-height:30px;margin:0 0 9px;padding:5px 18px 5px 8px;background:#2f5f9e;color:#fff;border-radius:4px 16px 4px 4px;font-size:10px;letter-spacing:.06em;line-height:1.25;text-align:center;box-shadow:none}
+body .observatory .results .spread .drawn .position-star{position:absolute;top:3px;right:4px;width:10px;height:10px;fill:none;stroke:#f0782f;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;animation:position-star-spin 14s linear infinite;transform-origin:50% 50%}
+body .observatory .results .spread.single .position{max-width:172px;margin-left:auto;margin-right:auto}
+@keyframes position-star-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){body .observatory .results .spread .drawn .position-star{animation:none}}
+
+/* 选牌牌堆长度减半，仍保留全部 78 张，右端不留大块空白 */
+body .draw-experience .card-fan{width:2130px}
+body .draw-experience .fan-card{left:calc(45px + var(--fan-i)*25.5px)}
+@media(max-width:600px){
+ body .draw-experience .card-fan{width:1890px}
+ body .draw-experience .fan-card{left:calc(34px + var(--fan-i)*22.5px)}
+}
+
+body.is-minitool .observatory .top{padding-right:0}
+
+/* Tab 图标在各自格子内完全居中 */
+body .observatory .draw-settings .reading-mode{display:grid;grid-template-columns:1fr;place-items:center;padding:8px 0}
+body .observatory .draw-settings .mode-symbol{margin:0}
+
+/* 深蓝按钮统一加纸纹底，叠加低透明度蓝色以保持色号 */
+body .observatory .landing .console>.primary,
+body .observatory .save-button,
+body .observatory .results .spread .drawn .position{background-color:#2f5f9e;background-image:url('./assets/button-fibers.webp');background-size:cover;background-position:center;background-repeat:no-repeat}
+
+/* 结果页位置星稍微超出并放大 */
+body .observatory .results .spread .drawn .position-star{width:14px;height:14px;top:-4px;right:-4px;z-index:1}
+
+/* 结果解析小标题：细线框，形状和色号同深蓝按钮 */
+body .observatory .reading-block h3{display:inline-block;margin:0 0 5px;padding:3px 10px;border:1px solid #2f5f9e;border-radius:4px 16px 4px 4px;color:#2f5f9e;background:transparent;line-height:1.35}
+
+/* 顶栏再下移一点 */
+@media(max-width:600px){
+ body:not(.is-minitool) .observatory .top{height:82px;min-height:82px;padding-top:20px}
+ body.is-minitool .observatory .top{padding-top:calc(env(safe-area-inset-top,0px) + 66px)}
+}
+/* 结果牌立即显示，避免入场动画期间截图/低帧率设备出现短暂缺牌 */
+body .observatory .results .drawn{animation:none}
+
+
+/* 蓝色纸纹按钮保持蓝色本身，不再叠灰纹 */
+body .observatory .landing .console>.primary,
+body .observatory .save-button,
+body .observatory .results .spread .drawn .position{background-image:url('./assets/button-fibers.webp')}
+
+/* 顶栏 logo 与再下移 */
+body .observatory .brand{flex-direction:row;align-items:center;gap:8px}
+body .observatory .brand-logo{display:block;width:34px;height:34px;flex:0 0 34px;object-fit:contain}
+@media(max-width:600px){
+ body:not(.is-minitool) .observatory .top{height:90px;min-height:90px;padding-top:28px}
+ body.is-minitool .observatory .top{padding-top:calc(env(safe-area-inset-top,0px) + 74px)}
+}
+@media(max-width:360px){
+ body .observatory .brand-logo{width:28px;height:28px;flex-basis:28px}
+ body .observatory .brand{gap:6px}
+ body .observatory .brand .brand-title{font-size:20px}
+}
+
+/* 长标题保持单行，避免「共时文学」被拆开 */
+body .observatory .introduction .intro-lead{font-size:min(calc(var(--t-h1) * 1.69),10.2vw);letter-spacing:.02em}
+
+/* 结果时间戳 */
+body .observatory .result-time{margin:2px 0 6px;text-align:center;font-size:11px;line-height:1.4;letter-spacing:.1em;color:var(--muted)}
+body .observatory .result-time{white-space:pre-wrap}
+
+/* 首屏大标题缩小并强制单行 */
+body .observatory .introduction .intro-lead{font-size:clamp(24px,8.8vw,36px);white-space:nowrap;letter-spacing:.02em}
+
+/* 纸纹放大，让纤维在按钮上更明显 */
+body .observatory .landing .console>.primary,
+body .observatory .save-button,
+body .observatory .results .spread .drawn .position{background-size:380px auto;background-position:center}

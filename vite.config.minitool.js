@@ -9,7 +9,6 @@ export default defineConfig({
   define:{'__MINITOOL__':'true','process.env.NODE_ENV':'"production"'},
   resolve:{
     alias:[
-      {find:/^\.\/useTilt$/,replacement:path.join(src,'minitool/useTilt.minitool.js')},
       {find:'@',replacement:src},
     ],
   },
